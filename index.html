@@ -1,11 +1,10 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OpenBlender — AI-Driven Blender Workflows</title>
+<title>OpenBlender — Documentation</title>
 <script>
-  // Set theme before first paint to avoid a flash
   (function () {
     try {
       var t = localStorage.getItem('ob-theme');
@@ -14,121 +13,90 @@
   })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* ═══════════════════════════════════════════════════════════
-   Design tokens
+   Design Tokens
    ═══════════════════════════════════════════════════════════ */
 :root {
-  --bg:            #07080c;
-  --bg-2:          #0a0c12;
-  --card:          #0e1119;
-  --card-2:        #131722;
-  --line:          #1b1f2e;
-  --line-2:        #272d42;
-  --tx:            #e9ebf1;
-  --tx-2:          #9aa1b6;
-  --tx-3:          #6b7189;
+  --bg:            #090b10;
+  --bg-2:          #0d1017;
+  --card:          #11151f;
+  --card-2:        #161b28;
+  --line:          #1f2536;
+  --line-2:        #2d354c;
+  --tx:            #edf0f7;
+  --tx-2:          #a6aec4;
+  --tx-3:          #747d96;
 
   --brand:         #ff7a1a;
-  --brand-soft:    rgba(255, 122, 26, 0.12);
-  --brand-line:    rgba(255, 122, 26, 0.22);
+  --brand-soft:    rgba(255, 122, 26, 0.11);
+  --brand-line:    rgba(255, 122, 26, 0.28);
   --info:          #4f8cff;
-  --info-soft:     rgba(79, 140, 255, 0.12);
-  --violet:        #a97bff;
-  --violet-soft:   rgba(169, 123, 255, 0.12);
+  --info-soft:     rgba(79, 140, 255, 0.11);
+  --info-line:     rgba(79, 140, 255, 0.28);
   --green:         #2ed68c;
-  --green-soft:    rgba(46, 214, 140, 0.12);
+  --green-soft:    rgba(46, 214, 140, 0.11);
+  --green-line:    rgba(46, 214, 140, 0.28);
+  --violet:        #a97bff;
+  --violet-soft:   rgba(169, 123, 255, 0.11);
   --red:           #ff5f56;
 
-  --grad:          linear-gradient(135deg, #ff7a1a 0%, #ffa53a 55%, #ffd166 100%);
-  --header-bg:     rgba(7, 8, 12, 0.72);
-  --glass-border:  rgba(255, 255, 255, 0.06);
-
-  --r:     12px;
-  --r-lg:  18px;
-  --r-xl:  24px;
-  --maxw:  1180px;
-
-  --sh-1: 0 1px 2px rgba(0, 0, 0, 0.5);
-  --sh-2: 0 14px 30px -16px rgba(0, 0, 0, 0.8);
-  --sh-3: 0 34px 70px -28px rgba(0, 0, 0, 0.9);
-  --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --header-bg:     rgba(9, 11, 16, 0.84);
+  --r:             10px;
+  --r-lg:          14px;
+  --maxw:          1100px;
+  --ease:          cubic-bezier(0.22, 0.8, 0.24, 1);
 }
 
 [data-theme="light"] {
-  --bg:            #f5f6fa;
+  --bg:            #f6f7fb;
   --bg-2:          #ffffff;
   --card:          #ffffff;
   --card-2:        #f2f4fa;
-  --line:          #e2e6f0;
-  --line-2:        #cbd2e4;
-  --tx:            #12141c;
-  --tx-2:          #4b5164;
-  --tx-3:          #767d94;
+  --line:          #e2e6f1;
+  --line-2:        #cbd2e3;
+  --tx:            #131620;
+  --tx-2:          #4a5165;
+  --tx-3:          #707891;
 
   --brand:         #d95d05;
   --brand-soft:    rgba(217, 93, 5, 0.09);
-  --brand-line:    rgba(217, 93, 5, 0.22);
+  --brand-line:    rgba(217, 93, 5, 0.24);
   --info:          #2563eb;
   --info-soft:     rgba(37, 99, 235, 0.09);
+  --info-line:     rgba(37, 99, 235, 0.24);
+  --green:         #0f9b63;
+  --green-soft:    rgba(15, 155, 99, 0.09);
+  --green-line:    rgba(15, 155, 99, 0.24);
   --violet:        #7c3aed;
   --violet-soft:   rgba(124, 58, 237, 0.09);
-  --green:         #0f9b63;
-  --green-soft:    rgba(15, 155, 99, 0.1);
   --red:           #dc2626;
 
-  --header-bg:     rgba(255, 255, 255, 0.78);
-  --glass-border:  rgba(16, 20, 35, 0.08);
-
-  --sh-1: 0 1px 2px rgba(16, 20, 35, 0.06);
-  --sh-2: 0 14px 30px -18px rgba(16, 20, 35, 0.22);
-  --sh-3: 0 34px 70px -30px rgba(16, 20, 35, 0.28);
+  --header-bg:     rgba(255, 255, 255, 0.86);
 }
 
 /* ═══════════════════════════════════════════════════════════
    Base
    ═══════════════════════════════════════════════════════════ */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-html {
-  scroll-behavior: smooth;
-  background: var(--bg);
-  -webkit-text-size-adjust: 100%;
-}
-
+html { scroll-behavior: smooth; background: var(--bg); }
 body {
-  font-family: 'Outfit', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  font-size: 16px;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 15.5px;
   line-height: 1.65;
   color: var(--tx);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
-
-/* Soft ambient background */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background:
-    radial-gradient(900px 520px at 12% -8%,  rgba(255, 122, 26, 0.10), transparent 60%),
-    radial-gradient(760px 480px at 92% 8%,   rgba(79, 140, 255, 0.09), transparent 62%),
-    radial-gradient(900px 600px at 50% 108%, rgba(169, 123, 255, 0.08), transparent 60%);
-  pointer-events: none;
-  z-index: 0;
-}
-[data-theme="light"] body::before { opacity: 0.7; }
 
 h1, h2, h3, h4 {
-  font-family: 'Syne', sans-serif;
-  line-height: 1.15;
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  line-height: 1.2;
   letter-spacing: -0.02em;
   font-weight: 700;
 }
-
-a { color: var(--info); text-decoration: none; transition: color 0.2s var(--ease); }
+a { color: var(--info); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
 code {
@@ -137,25 +105,34 @@ code {
   background: var(--card-2);
   border: 1px solid var(--line);
   color: var(--brand);
-  padding: 0.12em 0.42em;
-  border-radius: 6px;
-  overflow-wrap: break-word;
+  padding: 0.1em 0.38em;
+  border-radius: 5px;
 }
-
 kbd {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.78em;
   background: var(--card-2);
   border: 1px solid var(--line-2);
   border-bottom-width: 2px;
-  border-radius: 6px;
-  padding: 0.1em 0.42em;
+  border-radius: 5px;
+  padding: 0.08em 0.38em;
   color: var(--tx);
 }
+pre {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.81rem;
+  line-height: 1.6;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 14px 16px;
+  overflow-x: auto;
+  color: var(--tx);
+}
+pre code { background: transparent; border: 0; padding: 0; color: inherit; font-size: inherit; }
 
 svg { display: block; }
-.icon { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.icon-sm { width: 15px; height: 15px; }
+.icon { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 .icon-fill { fill: currentColor; stroke: none; }
 
 .container {
@@ -163,996 +140,343 @@ svg { display: block; }
   max-width: var(--maxw);
   margin: 0 auto;
   padding: 0 clamp(18px, 4vw, 32px);
-  position: relative;
-  z-index: 1;
 }
 
 /* ═══════════════════════════════════════════════════════════
-   Header / navigation
+   Header
    ═══════════════════════════════════════════════════════════ */
 .site-header {
   position: sticky;
   top: 0;
-  z-index: 300;
+  z-index: 200;
   background: var(--header-bg);
-  backdrop-filter: blur(16px) saturate(160%);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
-  border-bottom: 1px solid transparent;
-  transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease), background 0.3s var(--ease);
-}
-.site-header.is-scrolled {
-  border-bottom-color: var(--line);
-  box-shadow: var(--sh-2);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
 }
 .header-inner {
   max-width: var(--maxw);
   margin: 0 auto;
-  padding: 12px clamp(18px, 4vw, 32px);
+  padding: 11px clamp(18px, 4vw, 32px);
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 16px;
   flex-wrap: wrap;
 }
-
 .brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-family: 'Syne', sans-serif;
-  font-weight: 800;
-  font-size: 1.02rem;
-  letter-spacing: -0.03em;
-  color: var(--tx);
-  text-decoration: none;
-  flex: 0 0 auto;
+  display: inline-flex; align-items: center; gap: 9px;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-weight: 800; font-size: 1.02rem; letter-spacing: -0.02em;
+  color: var(--tx); text-decoration: none;
 }
 .brand:hover { text-decoration: none; }
 .brand-mark {
-  width: 32px;
-  height: 32px;
-  border-radius: 9px;
-  display: grid;
-  place-items: center;
-  background: var(--grad);
-  color: #180b01;
-  box-shadow: 0 8px 20px -10px rgba(255, 122, 26, 0.9);
+  width: 28px; height: 28px; border-radius: 7px; display: grid; place-items: center;
+  background: var(--brand); color: #160a01;
 }
-.brand-mark .icon { width: 18px; height: 18px; stroke-width: 2; }
-.brand span.grad {
-  background: var(--grad);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
+.brand-mark .icon { width: 16px; height: 16px; stroke-width: 2; }
 
-.nav {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  margin-left: auto;
-  overflow-x: auto;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
+.nav { display: flex; align-items: center; gap: 2px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
 .nav::-webkit-scrollbar { display: none; }
 .nav a {
-  font-size: 0.83rem;
-  font-weight: 500;
-  color: var(--tx-3);
-  padding: 7px 12px;
-  border-radius: 999px;
-  white-space: nowrap;
-  transition: color 0.2s var(--ease), background 0.2s var(--ease);
+  font-size: 0.83rem; font-weight: 500; color: var(--tx-3);
+  padding: 6px 11px; border-radius: 8px; white-space: nowrap;
+  transition: color 0.18s var(--ease), background 0.18s var(--ease);
 }
 .nav a:hover { color: var(--tx); background: var(--card-2); text-decoration: none; }
-.nav a.active { color: var(--brand); background: var(--brand-soft); }
+.nav a.active { color: var(--tx); background: var(--card-2); }
 
-.header-actions { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
-
+.header-actions { display: flex; align-items: center; gap: 8px; }
 #theme-toggle {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  border: 1px solid var(--line-2);
-  background: var(--card);
-  color: var(--tx-2);
-  cursor: pointer;
-  display: grid;
-  place-items: center;
-  transition: background 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.2s var(--ease);
+  width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--line-2);
+  background: var(--card); color: var(--tx-2); cursor: pointer; display: grid; place-items: center;
 }
+#theme-toggle:hover { color: var(--tx); border-color: var(--tx-3); }
 .u-light { display: none; }
 [data-theme="light"] .u-dark { display: none; }
 [data-theme="light"] .u-light { display: block; }
-#theme-toggle:hover {
-  background: var(--card-2);
-  color: var(--brand);
-  border-color: var(--brand-line);
-  transform: rotate(-18deg);
-}
-
-.scroll-progress {
-  position: absolute;
-  left: 0;
-  bottom: -1px;
-  height: 2px;
-  width: 0%;
-  background: var(--grad);
-  transition: width 0.1s linear;
-}
 
 /* ═══════════════════════════════════════════════════════════
    Buttons
    ═══════════════════════════════════════════════════════════ */
 .btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  font-family: inherit;
-  font-weight: 600;
-  font-size: 0.9rem;
-  padding: 13px 24px;
-  border-radius: 999px;
-  border: 1px solid transparent;
-  text-decoration: none;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), background 0.25s var(--ease),
-              color 0.25s var(--ease), border-color 0.25s var(--ease);
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font-family: inherit; font-weight: 600; font-size: 0.87rem;
+  padding: 10px 18px; border-radius: 9px; border: 1px solid transparent;
+  text-decoration: none; cursor: pointer; white-space: nowrap;
+  transition: background 0.18s var(--ease), border-color 0.18s var(--ease), color 0.18s var(--ease);
 }
-.btn:hover { text-decoration: none; transform: translateY(-2px); }
-.btn:active { transform: translateY(0); }
-
-.btn-primary {
-  background: var(--grad);
-  color: #1a0d02;
-  box-shadow: 0 12px 26px -14px rgba(255, 122, 26, 0.9);
-}
-.btn-primary:hover { box-shadow: 0 18px 38px -14px rgba(255, 122, 26, 0.95); }
-
-.btn-ghost {
-  background: var(--card);
-  color: var(--tx);
-  border-color: var(--line-2);
-  box-shadow: var(--sh-1);
-}
-.btn-ghost:hover {
-  background: var(--card-2);
-  border-color: var(--brand-line);
-  color: var(--brand);
-  box-shadow: var(--sh-2);
-}
-.btn .icon { width: 17px; height: 17px; }
-
-.btn-sm { padding: 9px 16px; font-size: 0.82rem; }
-
-/* ═══════════════════════════════════════════════════════════
-   Sections
-   ═══════════════════════════════════════════════════════════ */
-.section {
-  padding: clamp(48px, 6.5vw, 84px) 0;
-  border-top: 1px solid var(--line);
-  scroll-margin-top: 76px;
-}
-.section.no-border { border-top: 0; }
-.section-anchor { scroll-margin-top: 78px; }
-
-.section-head { max-width: 760px; margin-bottom: clamp(24px, 3vw, 38px); }
-
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.66rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--brand);
-  background: var(--brand-soft);
-  border: 1px solid var(--brand-line);
-  border-radius: 999px;
-  padding: 5px 12px;
-  margin-bottom: 14px;
-}
-
-.section-title {
-  font-size: clamp(1.65rem, 3.4vw, 2.2rem);
-  font-weight: 800;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.section-title .label {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.62rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--brand);
-  background: var(--brand-soft);
-  border: 1px solid var(--brand-line);
-  padding: 4px 9px;
-  border-radius: 6px;
-  transform: translateY(-2px);
-}
-.section-sub {
-  margin-top: 12px;
-  color: var(--tx-2);
-  font-size: 0.97rem;
-  max-width: 720px;
-}
+.btn:hover { text-decoration: none; }
+.btn-primary { background: var(--brand); color: #160a01; }
+.btn-primary:hover { filter: brightness(1.06); }
+.btn-ghost { background: var(--card); color: var(--tx); border-color: var(--line-2); }
+.btn-ghost:hover { background: var(--card-2); border-color: var(--tx-3); }
+.btn-sm { padding: 7px 13px; font-size: 0.8rem; }
+.btn .icon { width: 15px; height: 15px; }
 
 /* ═══════════════════════════════════════════════════════════
    Hero
    ═══════════════════════════════════════════════════════════ */
 .hero {
-  position: relative;
   text-align: center;
-  padding: clamp(44px, 6vw, 78px) 0 clamp(40px, 5vw, 64px);
-  overflow: hidden;
+  padding: clamp(44px, 6vw, 72px) 0 clamp(36px, 5vw, 56px);
 }
-.hero h1 {
-  font-size: clamp(2.9rem, 8vw, 5rem);
-  font-weight: 800;
-  letter-spacing: -0.045em;
-  line-height: 1.02;
-}
-.hero h1 span {
-  background: var(--grad);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
+.hero h1 { font-size: clamp(2.5rem, 6vw, 3.8rem); font-weight: 800; letter-spacing: -0.035em; }
 .hero-desc {
-  max-width: 660px;
-  margin: 20px auto 0;
-  color: var(--tx-2);
-  font-size: clamp(1rem, 1.5vw, 1.1rem);
-  line-height: 1.7;
+  max-width: 650px; margin: 14px auto 0; color: var(--tx-2); font-size: 1.03rem; line-height: 1.65;
 }
-
-.hero-badges { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 26px; }
+.hero-badges { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 20px; }
 .badge {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.72rem;
-  font-weight: 500;
-  padding: 6px 13px;
-  border-radius: 8px;
-  border: 1px solid var(--line);
-  background: var(--card);
-  color: var(--tx-2);
-  box-shadow: var(--sh-1);
+  font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 500;
+  padding: 4px 10px; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--card); color: var(--tx-2);
 }
 .badge.version { color: var(--brand); border-color: var(--brand-line); background: var(--brand-soft); }
-.badge.blender { color: var(--info); border-color: rgba(79, 140, 255, 0.28); background: var(--info-soft); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 24px; }
 
-.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 30px; }
-
-.hero-media { position: relative; margin-top: clamp(38px, 5vw, 60px); }
-.hero-media::before {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: 44%;
-  transform: translate(-50%, -50%);
-  width: min(1100px, 120%);
-  height: 78%;
-  background: radial-gradient(ellipse at center, rgba(255, 122, 26, 0.16), transparent 62%);
-  pointer-events: none;
-}
+.hero-media { margin-top: 36px; }
 .video-thumbnail {
-  position: relative;
-  display: block;
-  width: 100%;
-  max-width: 920px;
-  margin: 0 auto;
-  aspect-ratio: 16 / 9;
-  border-radius: var(--r-xl);
-  overflow: hidden;
-  border: 1px solid var(--line-2);
-  background: var(--card);
-  box-shadow: var(--sh-3);
-  transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease), border-color 0.35s var(--ease);
+  position: relative; display: block; width: 100%; max-width: 840px; margin: 0 auto;
+  aspect-ratio: 16 / 9; border-radius: var(--r-lg); overflow: hidden;
+  border: 1px solid var(--line-2); background: var(--card);
 }
-.video-thumbnail img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.7s var(--ease), filter 0.4s var(--ease);
-}
-.video-thumbnail:hover { transform: translateY(-4px); border-color: var(--brand-line); }
-.video-thumbnail:hover img { transform: scale(1.035); }
+.video-thumbnail img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .play-button {
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  width: 76px;
-  height: 76px;
-  border-radius: 50%;
-  background: rgba(255, 122, 26, 0.92);
-  backdrop-filter: blur(6px);
-  display: grid;
-  place-items: center;
-  color: #140a01;
-  box-shadow: 0 12px 40px -12px rgba(255, 122, 26, 0.9);
-  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+  position: absolute; inset: 0; margin: auto; width: 64px; height: 64px; border-radius: 50%;
+  background: rgba(255, 122, 26, 0.92); display: grid; place-items: center; color: #160a01;
+  transition: transform 0.2s var(--ease);
 }
-.play-button .icon { width: 30px; height: 30px; margin-left: 3px; }
-.video-thumbnail:hover .play-button { transform: scale(1.1); box-shadow: 0 18px 50px -12px rgba(255, 122, 26, 1); }
-
-/* Entrance */
-.hero h1,
-.hero-desc,
-.hero-badges,
-.hero-actions,
-.hero-media { opacity: 0; }
-.hero h1         { animation: rise 0.85s var(--ease) 0.05s forwards; }
-.hero-desc       { animation: rise 0.85s var(--ease) 0.16s forwards; }
-.hero-badges     { animation: rise 0.85s var(--ease) 0.27s forwards; }
-.hero-actions    { animation: rise 0.85s var(--ease) 0.38s forwards; }
-.hero-media      { animation: rise 1s    var(--ease) 0.5s  forwards; }
-@keyframes rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+.play-button .icon { width: 24px; height: 24px; margin-left: 3px; }
+.video-thumbnail:hover .play-button { transform: scale(1.08); }
 
 /* ═══════════════════════════════════════════════════════════
-   Cards
+   Sections & Cards
    ═══════════════════════════════════════════════════════════ */
+.section {
+  padding: clamp(46px, 5.5vw, 72px) 0;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 66px;
+}
+.section-head { max-width: 740px; margin-bottom: 28px; }
+.section-kicker {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--brand);
+  margin-bottom: 8px; display: block;
+}
+.section-kicker.comfy { color: var(--info); }
+.section-title { font-size: clamp(1.5rem, 2.8vw, 1.95rem); font-weight: 800; }
+.section-sub { margin-top: 8px; color: var(--tx-2); font-size: 0.95rem; }
+
 .grid { display: grid; gap: 16px; }
-.grid-3 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
-.grid-2 { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
 
 .card {
-  position: relative;
-  background: linear-gradient(180deg, var(--card), var(--bg-2));
+  background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--r-lg);
-  padding: 22px;
-  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s var(--ease);
+  padding: 20px;
+  transition: border-color 0.2s var(--ease);
 }
-.card::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(140deg, var(--c, var(--brand)), transparent 48%);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0;
-  transition: opacity 0.35s var(--ease);
-  pointer-events: none;
-}
-.card:hover { transform: translateY(-4px); box-shadow: var(--sh-3); border-color: transparent; }
-.card:hover::after { opacity: 0.85; }
-
-.card.orange { --c: var(--brand);  --c-soft: var(--brand-soft); }
-.card.blue   { --c: var(--info);   --c-soft: var(--info-soft); }
-.card.purple { --c: var(--violet); --c-soft: var(--violet-soft); }
-.card.green  { --c: var(--green);  --c-soft: var(--green-soft); }
-
-.card-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.card:hover { border-color: var(--line-2); }
+.card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
 .card-icon {
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
-  display: grid;
-  place-items: center;
-  flex: 0 0 auto;
-  background: var(--c-soft);
-  color: var(--c);
-  border: 1px solid var(--glass-border);
-  transition: transform 0.35s var(--ease);
+  width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; flex: 0 0 auto;
+  background: var(--brand-soft); color: var(--brand);
 }
-.card-icon .icon { width: 19px; height: 19px; }
-.card:hover .card-icon { transform: scale(1.08) rotate(-3deg); }
-.card-head h3 { font-size: 1rem; font-weight: 700; }
-.card p { color: var(--tx-2); font-size: 0.9rem; line-height: 1.6; }
-.card ul, .panel ul, .step-list { list-style: none; }
-.card ul { display: grid; gap: 7px; margin-top: 14px; }
-.card li {
-  position: relative;
-  padding-left: 16px;
-  font-size: 0.85rem;
-  color: var(--tx-3);
-  line-height: 1.55;
-}
+.card.comfy .card-icon { background: var(--info-soft); color: var(--info); }
+.card-head h3 { font-size: 0.97rem; font-weight: 700; }
+.card p { color: var(--tx-2); font-size: 0.88rem; line-height: 1.58; }
+.card ul { list-style: none; display: grid; gap: 6px; margin-top: 12px; }
+.card li { position: relative; padding-left: 14px; font-size: 0.84rem; color: var(--tx-3); line-height: 1.5; }
 .card li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0.58em;
-  width: 6px;
-  height: 6px;
-  border-radius: 2px;
-  background: var(--c, var(--brand));
-  opacity: 0.8;
+  content: ''; position: absolute; left: 0; top: 0.58em;
+  width: 4px; height: 4px; border-radius: 50%; background: var(--tx-3);
 }
 
-/* Watch button */
-.watch-btn {
-  margin-left: auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--card-2);
-  border: 1px solid var(--line);
-  color: var(--tx-3);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  padding: 6px 12px 6px 10px;
-  border-radius: 999px;
-  cursor: pointer;
-  white-space: nowrap;
-  flex: 0 0 auto;
-  transition: background 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease),
-              box-shadow 0.2s var(--ease), transform 0.2s var(--ease);
+.demo-media { position: relative; margin-top: 14px; aspect-ratio: 16 / 9; border-radius: var(--r); overflow: hidden; border: 1px solid var(--line); background: var(--bg-2); }
+.demo-media img, .demo-media video { width: 100%; height: 100%; display: block; object-fit: cover; }
+.demo-media video { pointer-events: none; }
+.media-btn {
+  position: absolute; left: 8px; bottom: 8px; z-index: 1;
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 9px; border-radius: 6px;
+  border: 1px solid var(--line-2); background: rgba(9, 11, 16, 0.78);
+  color: #edf0f7; font: 600 0.72rem/1 'Inter', system-ui, sans-serif;
+  cursor: pointer; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  transition: border-color 0.18s var(--ease), background 0.18s var(--ease);
 }
-.watch-btn .icon { width: 14px; height: 14px; }
-.watch-btn:hover {
-  background: rgba(255, 60, 60, 0.14);
-  border-color: rgba(255, 95, 86, 0.55);
-  color: var(--red);
-  transform: translateY(-1px);
-  box-shadow: 0 6px 18px -8px rgba(255, 60, 60, 0.6);
-  text-decoration: none;
-}
+[data-theme="light"] .media-btn { background: rgba(255, 255, 255, 0.86); color: #131620; }
+.media-btn:hover { border-color: var(--brand); }
+.media-btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.media-btn .icon { width: 12px; height: 12px; }
+.media-btn .icon-pause { display: none; fill: currentColor; stroke: none; }
+.demo-media.is-playing .media-btn .icon-play { display: none; }
+.demo-media.is-playing .media-btn .icon-pause { display: block; }
+.demo-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+.demo-duo .demo-media { margin-top: 0; }
+@media (max-width: 560px) { .demo-duo { grid-template-columns: 1fr; } }
 
-/* ═══════════════════════════════════════════════════════════
-   Capabilities
-   ═══════════════════════════════════════════════════════════ */
-.caps {
+/* Agentic architecture list (clean 2-col layout, no clutter) */
+.agent-list {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
-  overflow: hidden;
-  background: var(--card);
-  box-shadow: var(--sh-1);
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
 }
-.cap {
-  padding: 24px 22px;
-  transition: background 0.3s var(--ease);
-}
-.cap + .cap { border-left: 1px solid var(--line); }
-.cap:hover { background: var(--card-2); }
-.cap-icon {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  display: grid;
-  place-items: center;
-  background: var(--brand-soft);
-  color: var(--brand);
-  margin-bottom: 14px;
-}
-.cap-icon .icon { width: 17px; height: 17px; }
-.cap h4 { font-size: 0.92rem; font-weight: 700; margin-bottom: 5px; }
-.cap p { font-size: 0.82rem; color: var(--tx-3); line-height: 1.55; }
-
-/* ═══════════════════════════════════════════════════════════
-   Requirements
-   ═══════════════════════════════════════════════════════════ */
-.req-grid { grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
-.req-block h3 {
-  font-size: 1rem;
-  font-weight: 700;
-  margin-bottom: 14px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.req-block h3 .opt { font-size: 0.72rem; font-weight: 400; color: var(--tx-3); }
-.req-icon {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  display: grid;
-  place-items: center;
-  background: var(--green-soft);
-  color: var(--green);
-  flex: 0 0 auto;
-}
-.req-icon .icon { width: 17px; height: 17px; }
-.card ul.req-list { display: grid; gap: 10px; margin-top: 14px; }
-.req-list li::before { display: none; }
-.req-list li {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  font-size: 0.88rem;
-  color: var(--tx-2);
-  line-height: 1.55;
-}
-.req-check {
-  color: var(--green);
-  flex: 0 0 auto;
-  display: grid;
-  place-items: center;
-  margin-top: 3px;
-}
-.req-check .icon { width: 14px; height: 14px; stroke-width: 2.4; }
-
-/* ═══════════════════════════════════════════════════════════
-   Installation timeline
-   ═══════════════════════════════════════════════════════════ */
-.steps { display: grid; gap: 18px; }
-.step { position: relative; padding-left: 58px; }
-.step::before {
-  content: '';
-  position: absolute;
-  left: 19px;
-  top: 42px;
-  bottom: -18px;
-  width: 2px;
-  background: linear-gradient(180deg, var(--c, var(--brand)), var(--line));
-  opacity: 0.65;
-}
-.step:last-child::before { display: none; }
-.step-num {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: var(--card);
-  border: 1px solid var(--c, var(--brand));
-  color: var(--c, var(--brand));
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.8rem;
-  font-weight: 700;
-  box-shadow: 0 0 0 5px var(--bg);
-}
-.step:nth-child(1) { --c: var(--brand); }
-.step:nth-child(2) { --c: var(--info); }
-.step:nth-child(3) { --c: var(--violet); }
-.step:nth-child(4) { --c: var(--green); }
-.step-body {
+.agent-item {
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--r-lg);
   padding: 20px 22px;
-  transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease), transform 0.3s var(--ease);
 }
-.step:hover .step-body { border-color: var(--line-2); box-shadow: var(--sh-2); transform: translateX(3px); }
-.step-body h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 12px; }
-.step-body h3 .opt { font-size: 0.75rem; font-weight: 400; color: var(--tx-3); }
-.step-body > p { font-size: 0.88rem; color: var(--tx-2); margin-bottom: 12px; }
-.step-body ol { display: grid; gap: 8px; padding-left: 20px; }
-.step-body ol li { font-size: 0.88rem; color: var(--tx-2); line-height: 1.6; }
-.step-body ol li::marker { color: var(--c, var(--brand)); font-weight: 600; font-family: 'JetBrains Mono', monospace; font-size: 0.82em; }
+.agent-item.span-2 { grid-column: 1 / -1; }
+.agent-item h3 { font-size: 1rem; margin-bottom: 6px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.agent-item p { font-size: 0.89rem; color: var(--tx-2); line-height: 1.62; }
 
 /* ═══════════════════════════════════════════════════════════
-   Usage tabs
+   Requirements & Installation
    ═══════════════════════════════════════════════════════════ */
-.tabs {
-  display: flex;
-  gap: 4px;
-  overflow-x: auto;
-  padding: 6px;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  box-shadow: var(--sh-1);
+.req-list { list-style: none; display: grid; gap: 8px; margin-top: 10px; }
+.req-list li { display: flex; align-items: flex-start; gap: 9px; font-size: 0.88rem; color: var(--tx-2); padding-left: 0; }
+.req-list li::before { display: none; }
+.req-dot { color: var(--green); flex: 0 0 auto; margin-top: 2px; }
+.req-dot .icon { width: 14px; height: 14px; stroke-width: 2.4; }
+
+.steps { display: grid; gap: 14px; }
+.step {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg);
+  padding: 20px 22px; display: grid; grid-template-columns: 36px 1fr; gap: 16px; align-items: start;
 }
-.tabs::-webkit-scrollbar { display: none; }
+.step-num {
+  width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center;
+  background: var(--card-2); border: 1px solid var(--line-2);
+  font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 700; color: var(--brand);
+}
+.step h3 { font-size: 0.99rem; margin-bottom: 8px; }
+.step h3 .opt { font-size: 0.78rem; font-weight: 500; color: var(--tx-3); }
+.step ol { display: grid; gap: 6px; padding-left: 18px; }
+.step ol li { font-size: 0.88rem; color: var(--tx-2); line-height: 1.58; }
+
+/* ═══════════════════════════════════════════════════════════
+   Usage Tabs
+   ═══════════════════════════════════════════════════════════ */
+.usage-groups { display: grid; gap: 8px; }
+.tab-group {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 6px 10px;
+}
+.tab-group-lbl {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.67rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.08em; padding: 3px 8px; border-radius: 6px;
+}
+.tab-group-lbl.agent { color: var(--brand); background: var(--brand-soft); }
+.tab-group-lbl.comfy { color: var(--info);  background: var(--info-soft); }
+
 .tab-btn {
-  border: 0;
-  background: transparent;
-  color: var(--tx-3);
-  font-family: inherit;
-  font-size: 0.83rem;
-  font-weight: 600;
-  padding: 9px 16px;
-  border-radius: 999px;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: color 0.25s var(--ease), background 0.25s var(--ease), box-shadow 0.25s var(--ease);
+  border: 0; background: transparent; color: var(--tx-3);
+  font-family: inherit; font-size: 0.82rem; font-weight: 600;
+  padding: 6px 12px; border-radius: 7px; cursor: pointer; white-space: nowrap;
 }
 .tab-btn:hover { color: var(--tx); background: var(--card-2); }
-.tab-btn.active {
-  background: var(--brand);
-  color: #1a0d02;
-  box-shadow: 0 8px 20px -10px rgba(255, 122, 26, 0.95);
-}
+.tab-btn.active { background: var(--brand); color: #160a01; }
+.tab-group.comfy-group .tab-btn.active { background: var(--info); color: #ffffff; }
 
 .panel {
-  display: none;
-  margin-top: 18px;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
-  padding: clamp(20px, 3vw, 30px);
-  box-shadow: var(--sh-2);
+  display: none; margin-top: 14px; background: var(--card);
+  border: 1px solid var(--line); border-radius: var(--r-lg); padding: 24px;
 }
-.panel.active { display: block; animation: panelIn 0.4s var(--ease); }
-@keyframes panelIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.panel.active { display: block; }
+.panel-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+.panel h3 { font-size: 1.1rem; }
+.panel .sub { color: var(--tx-3); font-size: 0.89rem; margin-bottom: 14px; }
+.panel ol { display: grid; gap: 7px; padding-left: 20px; }
+.panel ol li { font-size: 0.88rem; color: var(--tx-2); }
+.panel ul { list-style: none; display: grid; gap: 7px; }
+.panel ul li { position: relative; padding-left: 15px; font-size: 0.88rem; color: var(--tx-2); }
+.panel ul li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 4px; height: 4px; border-radius: 50%; background: var(--brand); }
+.panel p.note { margin-top: 12px; font-size: 0.84rem; color: var(--tx-3); }
 
-.panel-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.panel h3 { font-size: 1.22rem; font-weight: 700; }
-.panel .sub { color: var(--tx-3); font-size: 0.9rem; margin: 8px 0 20px; }
-.panel h4 {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 0.98rem;
-  font-weight: 700;
-  margin-top: 26px;
-  margin-bottom: 10px;
-  padding-top: 20px;
-  border-top: 1px solid var(--line);
+.code-wrap { position: relative; margin-top: 12px; }
+.copy-btn {
+  position: absolute; top: 9px; right: 9px; border: 1px solid var(--line-2);
+  background: var(--card); color: var(--tx-2); font-family: 'JetBrains Mono', monospace;
+  font-size: 0.69rem; font-weight: 600; padding: 4px 9px; border-radius: 6px; cursor: pointer;
 }
-.panel h4::before {
-  content: '';
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--brand);
-  flex: 0 0 auto;
-}
-.panel ol { display: grid; gap: 8px; padding-left: 20px; }
-.panel ol li { font-size: 0.9rem; color: var(--tx-2); line-height: 1.65; }
-.panel ol li::marker { color: var(--brand); font-weight: 700; font-family: 'JetBrains Mono', monospace; font-size: 0.85em; }
-.panel ul { display: grid; gap: 8px; margin-top: 4px; }
-.panel ul li {
-  position: relative;
-  padding-left: 18px;
-  font-size: 0.9rem;
-  color: var(--tx-3);
-  line-height: 1.6;
-}
-.panel ul li::before {
-  content: '';
-  position: absolute;
-  left: 2px;
-  top: 0.62em;
-  width: 6px;
-  height: 6px;
-  border-radius: 2px;
-  background: var(--brand);
-  opacity: 0.7;
-}
-.panel > p { font-size: 0.9rem; color: var(--tx-2); line-height: 1.65; }
-.panel p.note { margin-top: 10px; }
+.copy-btn:hover { color: var(--tx); border-color: var(--tx-3); }
 
 /* ═══════════════════════════════════════════════════════════
-   Configuration
+   Configuration & API
    ═══════════════════════════════════════════════════════════ */
-.config-card h3 {
-  font-size: 1rem;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 6px;
-}
-.cfg-icon {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  display: grid;
-  place-items: center;
-  background: var(--brand-soft);
-  color: var(--brand);
-  flex: 0 0 auto;
-}
-.cfg-icon .icon { width: 17px; height: 17px; }
-.cfg-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 14px;
-  padding: 12px 0;
-  border-bottom: 1px dashed var(--line);
-}
-.cfg-row:last-child { border-bottom: 0; padding-bottom: 2px; }
-.cfg-row .k { color: var(--tx-2); font-size: 0.88rem; }
-.cfg-row .v {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.74rem;
-  color: var(--brand);
-  background: var(--brand-soft);
-  border: 1px solid var(--brand-line);
-  padding: 5px 11px;
-  border-radius: 8px;
-  text-align: right;
-  line-height: 1.4;
-}
+.cfg-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.cfg-row:last-child { border-bottom: 0; }
+.cfg-row .k { color: var(--tx-2); font-size: 0.87rem; }
+.cfg-row .v { font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: var(--tx); }
 
-/* ═══════════════════════════════════════════════════════════
-   API
-   ═══════════════════════════════════════════════════════════ */
-.api-list {
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
-  overflow: hidden;
-  background: var(--card);
-  box-shadow: var(--sh-1);
-}
-.api-row {
-  display: grid;
-  grid-template-columns: 86px 220px 1fr;
-  gap: 16px;
-  align-items: center;
-  padding: 15px 22px;
-  border-bottom: 1px solid var(--line);
-  transition: background 0.25s var(--ease);
-}
+.api-list { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--card); margin-top: 16px; }
+.api-row { display: grid; grid-template-columns: 70px 210px 1fr; gap: 14px; align-items: center; padding: 13px 18px; border-bottom: 1px solid var(--line); }
 .api-row:last-child { border-bottom: 0; }
-.api-row:hover { background: var(--card-2); }
-.method {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-align: center;
-  padding: 6px 0;
-  border-radius: 7px;
-}
+.method { font-family: 'JetBrains Mono', monospace; font-size: 0.67rem; font-weight: 700; text-align: center; padding: 4px 0; border-radius: 6px; }
 .method.get  { color: var(--green); background: var(--green-soft); }
 .method.post { color: var(--info);  background: var(--info-soft); }
-.api-path { font-family: 'JetBrains Mono', monospace; font-size: 0.88rem; color: var(--tx); }
-.api-desc { font-size: 0.85rem; color: var(--tx-3); }
+.api-path { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--tx); }
+.api-desc { font-size: 0.85rem; color: var(--tx-2); }
 
-.mcp-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
-.mcp-tag {
-  background: var(--card);
-  border: 1px solid var(--line);
-  padding: 8px 15px;
-  border-radius: 999px;
-  font-size: 0.82rem;
-  color: var(--tx-2);
-  transition: border-color 0.25s var(--ease), color 0.25s var(--ease), transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
-}
-.mcp-tag:hover {
-  border-color: var(--brand-line);
-  color: var(--brand);
-  transform: translateY(-2px);
-  box-shadow: var(--sh-2);
-}
-
-/* ═══════════════════════════════════════════════════════════
-   Version history
-   ═══════════════════════════════════════════════════════════ */
-.releases { position: relative; display: grid; gap: 14px; padding-left: 34px; }
-.releases::before {
-  content: '';
-  position: absolute;
-  left: 11px;
-  top: 10px;
-  bottom: 10px;
-  width: 2px;
-  background: linear-gradient(180deg, var(--brand), var(--info), var(--violet), var(--green), var(--line));
-  opacity: 0.55;
-}
-.release {
-  position: relative;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
-  padding: 20px 22px;
-  transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease), transform 0.3s var(--ease);
-}
-.release::before {
-  content: '';
-  position: absolute;
-  left: -29px;
-  top: 27px;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--bg);
-  border: 2px solid var(--brand);
-  transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
-}
-.release:hover { border-color: var(--line-2); box-shadow: var(--sh-2); transform: translateX(3px); }
-.release:hover::before { border-color: var(--brand); box-shadow: 0 0 0 4px var(--brand-soft); }
-.release-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 14px; }
-.ver-tag {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--brand);
-  background: var(--brand-soft);
-  border: 1px solid var(--brand-line);
-  padding: 5px 12px;
-  border-radius: 8px;
-  flex: 0 0 auto;
-}
-.ver-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.02rem; }
-.ver-features { display: flex; flex-wrap: wrap; gap: 7px; }
-.ver-feat {
-  background: var(--card-2);
-  border: 1px solid var(--line);
-  padding: 6px 12px;
-  border-radius: 8px;
-  font-size: 0.79rem;
-  color: var(--tx-2);
-  line-height: 1.5;
-  transition: border-color 0.25s var(--ease), color 0.25s var(--ease);
-}
-.ver-feat:hover { border-color: var(--brand-line); color: var(--tx); }
-
-/* ═══════════════════════════════════════════════════════════
-   Callout (Debug)
-   ═══════════════════════════════════════════════════════════ */
 .callout {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-left: 3px solid var(--brand);
-  border-radius: var(--r);
-  padding: 18px 20px;
-  box-shadow: var(--sh-1);
+  margin-top: 16px; display: flex; align-items: flex-start; gap: 12px;
+  background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--brand);
+  border-radius: var(--r); padding: 15px 18px;
 }
-.callout-icon {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  display: grid;
-  place-items: center;
-  background: var(--brand-soft);
-  color: var(--brand);
-  flex: 0 0 auto;
-}
-.callout-icon .icon { width: 17px; height: 17px; }
-.callout p { font-size: 0.9rem; color: var(--tx-2); margin: 0; }
+.callout p { font-size: 0.86rem; color: var(--tx-2); }
 
 /* ═══════════════════════════════════════════════════════════
-   Footer
+   Changelog & Footer
    ═══════════════════════════════════════════════════════════ */
-footer {
-  border-top: 1px solid var(--line);
-  padding: clamp(34px, 4vw, 52px) 0 clamp(40px, 5vw, 60px);
-  text-align: center;
-}
-footer p { font-size: 0.9rem; color: var(--tx-3); }
-footer .footer-brand { color: var(--tx-2); font-size: 0.95rem; }
-footer .footer-links { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 14px; }
+.releases { display: grid; gap: 12px; }
+.release { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 18px 20px; }
+.release.old-release { display: none; }
+.releases.show-all .release.old-release { display: block; }
+.release-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px; }
+.ver-tag { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 700; color: var(--brand); background: var(--brand-soft); border: 1px solid var(--brand-line); padding: 3px 9px; border-radius: 6px; }
+.ver-date { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--tx-3); }
+.ver-title { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; font-weight: 700; font-size: 0.96rem; }
+.ver-list { list-style: none; display: grid; gap: 5px; }
+.ver-list li { position: relative; padding-left: 14px; font-size: 0.84rem; color: var(--tx-2); }
+.ver-list li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 4px; height: 4px; border-radius: 50%; background: var(--tx-3); }
+.history-toggle-wrap { margin-top: 14px; }
+
+footer { border-top: 1px solid var(--line); padding: 32px 0 44px; text-align: center; }
+footer .footer-brand { color: var(--tx-2); font-size: 0.9rem; }
+footer .footer-links { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 12px; }
 footer .footer-links a {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 0.84rem;
-  font-weight: 500;
-  padding: 8px 16px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--card);
-  color: var(--tx-2);
-  transition: color 0.25s var(--ease), border-color 0.25s var(--ease), transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+  display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 500;
+  padding: 7px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--tx-2);
 }
-footer .footer-links a:hover { text-decoration: none; transform: translateY(-2px); box-shadow: var(--sh-2); border-color: var(--line-2); }
-footer .footer-links a .icon { width: 15px; height: 15px; }
-footer .footer-links a.gumroad:hover { color: var(--brand);  border-color: var(--brand-line); }
-footer .footer-links a.discord:hover { color: var(--info);   border-color: rgba(79, 140, 255, 0.35); }
-footer .footer-links a.civitai:hover { color: var(--violet); border-color: rgba(169, 123, 255, 0.35); }
+footer .footer-links a:hover { text-decoration: none; color: var(--tx); border-color: var(--line-2); }
+footer .footer-links a .icon { width: 14px; height: 14px; }
 
-/* ═══════════════════════════════════════════════════════════
-   Lightbox
-   ═══════════════════════════════════════════════════════════ */
-.lightbox-overlay {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(4, 5, 8, 0.9);
-  z-index: 10000;
-  overflow-y: auto;
-  align-items: flex-start;
-  justify-content: center;
-  cursor: zoom-out;
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  padding: 56px 24px 40px;
-}
-.lightbox-overlay.open { display: flex; animation: fadeIn 0.25s var(--ease); }
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-.lightbox-overlay img {
-  width: 90vw;
-  max-width: 1060px;
-  height: auto;
-  border-radius: var(--r-lg);
-  border: 1px solid var(--line-2);
-  box-shadow: 0 40px 100px -30px rgba(0, 0, 0, 0.9);
-  cursor: default;
-  flex-shrink: 0;
-  animation: zoomIn 0.3s var(--ease);
-}
-@keyframes zoomIn { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: none; } }
-.lightbox-close {
-  position: fixed;
-  top: 20px;
-  right: 24px;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: var(--card);
-  border: 1px solid var(--line-2);
-  color: var(--tx-2);
-  cursor: pointer;
-  transition: color 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.2s var(--ease);
-}
-.lightbox-close:hover { color: var(--brand); border-color: var(--brand-line); transform: rotate(90deg); }
-
-/* ═══════════════════════════════════════════════════════════
-   Scroll reveal
-   ═══════════════════════════════════════════════════════════ */
-.reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
-.reveal.visible { opacity: 1; transform: none; }
-
-/* ═══════════════════════════════════════════════════════════
-   Responsive
-   ═══════════════════════════════════════════════════════════ */
-@media (max-width: 1024px) {
-  .caps { grid-template-columns: repeat(2, 1fr); }
-  .cap:nth-child(3) { border-left: 0; border-top: 1px solid var(--line); }
-  .cap:nth-child(4) { border-top: 1px solid var(--line); }
-  .api-row { grid-template-columns: 80px 1fr; }
+@media (max-width: 920px) {
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+  .agent-list, .grid-2 { grid-template-columns: 1fr; }
+  .api-row { grid-template-columns: 70px 1fr; }
   .api-desc { grid-column: 1 / -1; }
 }
-
-@media (max-width: 860px) {
-  .header-inner { gap: 12px; }
-  .nav { order: 3; width: 100%; margin-left: 0; padding-bottom: 2px; }
+@media (max-width: 680px) {
+  .grid-3 { grid-template-columns: 1fr; }
+  .nav { order: 3; width: 100%; margin-left: 0; }
   .header-actions { margin-left: auto; }
   .header-actions .btn-header-cta { display: none; }
-}
-
-@media (max-width: 640px) {
-  body { font-size: 15.5px; }
-  .grid-3, .grid-2, .req-grid { grid-template-columns: 1fr; }
-  .caps { grid-template-columns: 1fr; }
-  .cap + .cap { border-left: 0; border-top: 1px solid var(--line); }
-  .hero h1 { font-size: clamp(2.5rem, 12vw, 3.2rem); }
-  .hero-actions .btn { flex: 1 1 auto; }
-  .step { padding-left: 0; }
-  .step::before { display: none; }
-  .step-num { position: static; margin-bottom: 12px; box-shadow: none; }
-  .releases { padding-left: 0; }
-  .releases::before { display: none; }
-  .release::before { display: none; }
-  .cfg-row { flex-direction: column; align-items: flex-start; gap: 6px; }
-  .cfg-row .v { text-align: left; }
-  .panel h4 { padding-top: 18px; }
-  .card-head .watch-btn { margin-left: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-  .reveal, .hero h1, .hero-desc, .hero-badges, .hero-actions, .hero-media { opacity: 1 !important; transform: none !important; }
+  .step { grid-template-columns: 1fr; gap: 10px; }
+  .cfg-row { flex-direction: column; align-items: flex-start; gap: 4px; }
 }
 </style>
 </head>
 <body>
 
-<!-- ── Icon sprite ─────────────────────────────────────────── -->
+<!-- ── Icon Sprite ─────────────────────────────────────────── -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2.8l8 4.4v9.6l-8 4.4-8-4.4V7.2z"/><path d="M4 7.2l8 4.4 8-4.4M12 11.6V21"/></symbol>
   <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.6" cy="9.6" r="1.5"/><path d="M3.6 17.6l4.6-4.2a2 2 0 0 1 2.7 0l3.1 2.9M13.9 13.1l1.6-1.5a2 2 0 0 1 2.7 0l2.2 2"/></symbol>
   <symbol id="i-film" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M7 4.5v15M17 4.5v15M2.5 9.5h19M2.5 14.5h19"/></symbol>
-  <symbol id="i-video" viewBox="0 0 24 24"><path d="M15 10.5l6-3.4v9.8l-6-3.4z"/><rect x="3" y="5.5" width="12" height="13" rx="2.5"/></symbol>
-  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.5 12.2c0 4-3.8 7.2-8.5 7.2-1 0-2-.15-2.9-.42L4 21l1.4-3.6A6.9 6.9 0 0 1 3.5 12.2c0-4 3.8-7.2 8.5-7.2s8.5 3.2 8.5 7.2z"/></symbol>
-  <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 2.5v5.5M15 2.5v5.5M6 8h12v3a6 6 0 0 1-12 0z"/><path d="M12 17v4.5"/></symbol>
   <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 8h9M17.5 8H20M4 16h3.5M12 16h8"/><circle cx="15" cy="8" r="2.2"/><circle cx="9.5" cy="16" r="2.2"/></symbol>
   <symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M10 3.5a2 2 0 0 1 4 0v1h3.5a1.5 1.5 0 0 1 1.5 1.5v3h1a2 2 0 0 1 0 4h-1v3a1.5 1.5 0 0 1-1.5 1.5H10a2 2 0 0 1-4 0H6.5A1.5 1.5 0 0 1 5 16v-3.5H3.8a2 2 0 0 1 0-4H5V6a1.5 1.5 0 0 1 1.5-1.5H10z"/></symbol>
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.2 9.2h17.6M3.2 14.8h17.6"/><path d="M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></symbol>
@@ -1160,68 +484,59 @@ footer .footer-links a.civitai:hover { color: var(--violet); border-color: rgba(
   <symbol id="i-figure" viewBox="0 0 24 24"><circle cx="12" cy="4.2" r="2"/><path d="M5.5 8.6h13M12 8.6v6M12 14.6l-3 5.8M12 14.6l3 5.8"/></symbol>
   <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11 3l1.7 4.5L17.2 9.2l-4.5 1.7L11 15.4 9.3 10.9 4.8 9.2l4.5-1.7z"/><path d="M18.2 15.6l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8z"/></symbol>
   <symbol id="i-mesh" viewBox="0 0 24 24"><path d="M12 2.8l8 4.4v9.6l-8 4.4-8-4.4V7.2z"/><path d="M4 7.2l8 4.4 8-4.4M12 11.6V21M4 7.2l8 11.6M20 7.2L12 18.8"/></symbol>
-  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16.5v4"/></symbol>
-  <symbol id="i-network" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.4"/><circle cx="5" cy="18" r="2.4"/><circle cx="19" cy="18" r="2.4"/><path d="M12 7.4v4.2M12 11.6L6.6 16.2M12 11.6l5.4 4.6"/></symbol>
-  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/><path d="M9.6 3.6v2.9M14.4 3.6v2.9M9.6 17.5v2.9M14.4 17.5v2.9M3.6 9.6h2.9M3.6 14.4h2.9M17.5 9.6h2.9M17.5 14.4h2.9"/></symbol>
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.5v11M8 10.8l4 4 4-4M4 19.5h16"/></symbol>
   <symbol id="i-discord" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></symbol>
   <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8.5 8.5"/><path d="M18 14.5v3.9a1.6 1.6 0 0 1-1.6 1.6H5.6A1.6 1.6 0 0 1 4 18.4V7.6A1.6 1.6 0 0 1 5.6 6h3.9"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.3l11.2 6.7L8 18.7z"/></symbol>
-  <symbol id="i-youtube" viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5 10-11"/></symbol>
-  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
-  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.2 2.5L4.5 13.6h6.1l-.8 7.9 8.7-11.1h-6.1z"/></symbol>
-  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
-  <symbol id="i-box" viewBox="0 0 24 24"><path d="M20.5 8.2v7.6L12 20.5 3.5 15.8V8.2L12 3.5z"/><path d="M3.5 8.2L12 12.9l8.5-4.7M12 12.9v7.6"/></symbol>
-  <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="2.8" y="4.5" width="18.4" height="15" rx="2.2"/><path d="M7 10l2.4 2.4L7 14.8M12.4 15h4.6"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.4 14.6A8.6 8.6 0 0 1 9.4 3.6a8.6 8.6 0 1 0 11 11z"/></symbol>
 </svg>
 
 <!-- ── Header ──────────────────────────────────────────────── -->
-<header class="site-header" id="siteHeader">
+<header class="site-header">
   <div class="header-inner">
     <a class="brand" href="#top">
       <span class="brand-mark"><svg class="icon"><use href="#i-cube"></use></svg></span>
-      Open<span class="grad">Blender</span>
+      OpenBlender
     </a>
 
     <nav class="nav" id="nav">
-      <a href="#features">Features</a>
-      <a href="#capabilities">Capabilities</a>
+      <a href="#agentic">Agentic AI</a>
+      <a href="#comfyui">ComfyUI</a>
       <a href="#requirements">Requirements</a>
-      <a href="#installation">Installation</a>
+      <a href="#installation">Install</a>
       <a href="#usage">Usage</a>
-      <a href="#configuration">Configuration</a>
-      <a href="#api">API</a>
-      <a href="#version">Version</a>
+      <a href="#api">Config &amp; API</a>
+      <a href="#version">Changelog</a>
     </nav>
 
     <div class="header-actions">
       <a href="https://crtcgi.gumroad.com/l/OpenBlender" target="_blank" class="btn btn-primary btn-sm btn-header-cta">
         <svg class="icon"><use href="#i-download"></use></svg>
-        Download Extension
+        Download
       </a>
       <button id="theme-toggle" title="Toggle light / dark mode" aria-label="Toggle theme">
-        <svg class="icon" id="theme-icon"><use class="u-dark" href="#i-sun"></use><use class="u-light" href="#i-moon"></use></svg>
+        <svg class="icon"><use class="u-dark" href="#i-sun"></use><use class="u-light" href="#i-moon"></use></svg>
       </button>
     </div>
   </div>
-  <div class="scroll-progress" id="scrollProgress"></div>
 </header>
 
 <div class="container">
 
   <!-- ── Hero ──────────────────────────────────────────────── -->
-  <section class="hero section-anchor" id="top">
-    <h1>Open<span>Blender</span></h1>
-    <p class="hero-desc">An addon that brings generative workflows directly into Blender. Generate images, videos, 3D models, and receive AI assistance without leaving Blender.</p>
+  <section class="hero" id="top">
+    <h1>OpenBlender</h1>
+    <p class="hero-desc">
+      A Blender 5.2 addon with two main parts: an AI agent (built-in chat and MCP) that can build and edit scenes for you, and ComfyUI panels for generating images, videos, 3D models, HDRIs, and rigs. Use either part on its own, or both together.
+    </p>
 
     <div class="hero-badges">
-      <span class="badge version">v0.38.0</span>
-      <span class="badge blender">Blender 5.2 LTS</span>
-      <span class="badge">NVIDIA 16+GB VRAM</span>
-      <span class="badge">Windows Only</span>
+      <span class="badge version">v0.39.0</span>
+      <span class="badge">Blender 5.2 LTS</span>
+      <span class="badge">Windows</span>
+      <span class="badge">NVIDIA 16+ GB VRAM (ComfyUI)</span>
     </div>
 
     <div class="hero-actions">
@@ -1231,7 +546,7 @@ footer .footer-links a.civitai:hover { color: var(--violet); border-color: rgba(
       </a>
       <a href="https://discord.gg/8wYS9MBQqp" target="_blank" class="btn btn-ghost">
         <svg class="icon icon-fill"><use href="#i-discord"></use></svg>
-        Join Discord
+        Discord
       </a>
       <a href="https://civitai.green/user/pgc" target="_blank" class="btn btn-ghost">
         <svg class="icon"><use href="#i-external"></use></svg>
@@ -1247,893 +562,611 @@ footer .footer-links a.civitai:hover { color: var(--violet); border-color: rgba(
     </div>
   </section>
 
-  <!-- ── Features ──────────────────────────────────────────── -->
-  <section class="section section-anchor reveal" id="features">
+  <!-- ═══════════════════════════════════════════════════════════
+       1. AGENTIC AI (MCP & BUILT-IN CHAT)
+       ═══════════════════════════════════════════════════════════ -->
+  <section class="section" id="agentic">
     <div class="section-head">
-      <span class="eyebrow"><svg class="icon icon-sm"><use href="#i-layers"></use></svg>Core</span>
-      <h2 class="section-title">Features</h2>
-      <p class="section-sub">Fourteen modules that cover generation, IMG to IMG, LoRA, HDRI, rigging, chat, and remote control.</p>
+      <span class="section-kicker">Part 1 · Agentic AI (MCP &amp; Local Chat)</span>
+      <h2 class="section-title">AI Chat &amp; MCP Server</h2>
+      <p class="section-sub">
+        Control Blender in plain language using the built-in chat (OpenRouter or local Unsloth Studio) or connect external AI tools like Claude Code, OpenCode, or Hermes. Works on its own without ComfyUI.
+      </p>
+    </div>
+
+    <div class="agent-list">
+      <article class="agent-item">
+        <h3>Knows Blender 5.2 instead of guessing</h3>
+        <p>
+          Standard AI models often guess old Blender commands from memory and fail. OpenBlender includes the Blender 5.2 manual and Python docs locally, and checks live Blender properties while working so it uses commands and settings that actually exist in 5.2.
+        </p>
+      </article>
+
+      <article class="agent-item">
+        <h3>Plans and works step by step</h3>
+        <p>
+          Quick edits run right away. Bigger scenes start with a clear plan, and the agent loads only the tools it needs for each step out of 2,500+ Blender actions. After every edit it checks what changed, and it can save checkpoints to undo mistakes cleanly.
+        </p>
+      
+        <div class="demo-media">
+          <video class="preview-video" muted loop playsinline preload="none" poster="assets/posters/9_MCP_Harness.webp" data-src="assets/videos/9_MCP_Harness.webm" aria-label="MCP Harness preview"></video>
+          <button type="button" class="media-btn" aria-label="Play MCP Harness preview"><svg class="icon icon-play"><use href="#i-play"></use></svg><svg class="icon icon-pause" viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="6" y="5" width="4" height="14"></rect><rect x="14" y="5" width="4" height="14"></rect></svg><span class="media-label">Preview</span></button>
+        </div>
+      </article>
+
+      <article class="agent-item">
+        <h3>Looks at its own work</h3>
+        <p>
+          With a vision model, the agent captures instant textured viewport previews from multiple angles (or inside individual rooms) with near-zero GPU VRAM overhead, and renders Cycles previews on demand. It inspects placement, scale, textures, and lighting, then refines defects before finishing.
+        </p>
+      </article>
+
+      <article class="agent-item">
+        <h3>
+          Built-in Chat &amp; External MCP
+        </h3>
+        <p>
+          Chat right inside Blender with OpenRouter or a local Unsloth Studio server (port, model, and context size are detected automatically). Supports image attachments, queued follow-up messages, and automatic history summaries on long tasks — or connect external MCP clients over HTTP/SSE.
+        </p>
+      
+        <div class="demo-media">
+          <video class="preview-video" muted loop playsinline preload="none" poster="assets/posters/10_FloatingChat.webp" data-src="assets/videos/10_FloatingChat.webm" aria-label="Floating Chat preview"></video>
+          <button type="button" class="media-btn" aria-label="Play Floating Chat preview"><svg class="icon icon-play"><use href="#i-play"></use></svg><svg class="icon icon-pause" viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="6" y="5" width="4" height="14"></rect><rect x="14" y="5" width="4" height="14"></rect></svg><span class="media-label">Preview</span></button>
+        </div>
+      </article>
+
+      <article class="agent-item span-2">
+        <h3>Built-in Scene Tools &amp; Optional Assets Library</h3>
+        <p>
+          Instead of writing everything from scratch in Python, the agent has dedicated tools for building interiors, scattering plants with camera culling, adding traffic, crowds, clouds, and removing texture tiling on materials. You can also download the optional Assets Library (<code>.7z</code>) to give the agent real 3D models and PBR materials — install it anytime under <code>Preferences → OpenBlender → Assets Library → Install Library</code>.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       2. COMFYUI (GENERATIVE AI)
+       ═══════════════════════════════════════════════════════════ -->
+  <section class="section" id="comfyui">
+    <div class="section-head">
+      <span class="section-kicker comfy">Part 2 · ComfyUI (Generative AI)</span>
+      <h2 class="section-title">ComfyUI Workflows</h2>
+      <p class="section-sub">
+        Run local ComfyUI workflows directly from Blender's 3D Viewport and Image Editor. Jobs run in the background so Blender stays responsive, with live progress in the status bar, and can also be triggered from AI Chat.
+      </p>
     </div>
 
     <div class="grid grid-3">
-      <article class="card orange">
+      <article class="card comfy">
         <div class="card-head">
           <span class="card-icon"><svg class="icon"><use href="#i-image"></use></svg></span>
           <h3>Viewport to IMG</h3>
-          <a class="watch-btn" onclick="openYT('DjT8QRseAm4'); return false;" href="#"><svg class="icon icon-fill"><use href="#i-youtube"></use></svg>Watch</a>
         </div>
-        <p>Generate images with real-time viewport capture. Works in FreeView &amp; CameraView.</p>
+        <p>Generate images from the active viewport in FreeView or CameraView.</p>
         <ul>
-          <li>Manual "Run" or auto "Run on Change" modes</li>
-          <li>Adjustable megapixels &amp; steps</li>
-          <li>Auto-numbered output in Image Editor</li>
+          <li>Manual <strong>Run</strong> or automatic <strong>Run (on change)</strong> modes</li>
+          <li>Configurable megapixels and steps; outputs load into Image Editor</li>
         </ul>
+      
+        <div class="demo-media">
+          <video class="preview-video" muted loop playsinline preload="none" poster="assets/posters/0_ViewPort_to_IMG.webp" data-src="assets/videos/0_ViewPort_to_IMG.webm" aria-label="Viewport to IMG preview"></video>
+          <button type="button" class="media-btn" aria-label="Play Viewport to IMG preview"><svg class="icon icon-play"><use href="#i-play"></use></svg><svg class="icon icon-pause" viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="6" y="5" width="4" height="14"></rect><rect x="14" y="5" width="4" height="14"></rect></svg><span class="media-label">Preview</span></button>
+        </div>
       </article>
 
-      <article class="card blue">
-        <div class="card-head">
-          <span class="card-icon"><svg class="icon"><use href="#i-film"></use></svg></span>
-          <h3>IMG to VID</h3>
-          <a class="watch-btn" onclick="openYT('M0ORqUfnTdo'); return false;" href="#"><svg class="icon icon-fill"><use href="#i-youtube"></use></svg>Watch</a>
-        </div>
-        <p>Create videos from a starting image using LTX 2.5. Auto-add to Video Sequencer.</p>
-        <ul>
-          <li>Single start image + motion prompt</li>
-          <li>Configurable frame count &amp; resolution</li>
-          <li>Triggerable from AI Chat</li>
-        </ul>
-      </article>
-
-      <article class="card blue">
-        <div class="card-head">
-          <span class="card-icon"><svg class="icon"><use href="#i-video"></use></svg></span>
-          <h3>VID / TEXT / IMG to VID</h3>
-          <a class="watch-btn" onclick="openYT('eRjTDTA6cVQ'); return false;" href="#"><svg class="icon icon-fill"><use href="#i-youtube"></use></svg>Watch</a>
-        </div>
-        <p>Generate videos from a variety of inputs using LTX 2.5.</p>
-        <ul>
-          <li>Text prompt → video</li>
-          <li>Image + prompt → video</li>
-          <li>IC-LoRA depth viewport camera anim to video (With optional FirstFrame)</li>
-        </ul>
-      </article>
-
-      <article class="card purple">
-        <div class="card-head">
-          <span class="card-icon"><svg class="icon"><use href="#i-cube"></use></svg></span>
-          <h3>IMG to 3D</h3>
-          <a class="watch-btn" onclick="openYT('qTnr2gWNEo8'); return false;" href="#"><svg class="icon icon-fill"><use href="#i-youtube"></use></svg>Watch</a>
-        </div>
-        <p>Convert images into GLB models via Pixal3D. Imported with textures.</p>
-        <ul>
-          <li>Import image → Start → 3D model</li>
-          <li>Models downloaded via Blender Preferences → Download Models</li>
-        </ul>
-      </article>
-
-      <article class="card green">
-        <div class="card-head">
-          <span class="card-icon"><svg class="icon"><use href="#i-chat"></use></svg></span>
-          <h3>AI Chat — Agent Harness</h3>
-          <a class="watch-btn" onclick="openYT('jR-NOhpZ6aM'); return false;" href="#"><svg class="icon icon-fill"><use href="#i-youtube"></use></svg>Watch</a>
-          <a class="watch-btn" onclick="openYT('nuRXaxcnNGU'); return false;" href="#"><svg class="icon icon-fill"><use href="#i-youtube"></use></svg>Watch</a>
-        </div>
-        <p>Agent harness via OpenRouter or Unsloth Studio (local). TUI floating overlay, not a toy chat.</p>
-        <ul>
-          <li>Harness UI — role headers, statusline (model · ctx · compactions), reasoning toggle</li>
-          <li>Live thinking streaming, Auto-compaction, Prompt queueing, vision self correction</li>
-        </ul>
-      </article>
-
-      <article class="card orange">
-        <div class="card-head">
-          <span class="card-icon"><svg class="icon"><use href="#i-plug"></use></svg></span>
-          <h3>MCP Server</h3>
-          <a class="watch-btn" onclick="openYT('9Hh06-5dWIg'); return false;" href="#"><svg class="icon icon-fill"><use href="#i-youtube"></use></svg>Watch</a>
-        </div>
-        <p>HTTP/SSE server (Hermes/OpenCode) for remote Blender control.</p>
-        <ul>
-          <li>Same as "AI Chat", but in your favorite harnesses</li>
-          <li>Local via Unsloth Studio server, or OpenRouter (offers free inference, API keys are free)</li>
-        </ul>
-      </article>
-
-      <article class="card blue">
+      <article class="card comfy">
         <div class="card-head">
           <span class="card-icon"><svg class="icon"><use href="#i-sliders"></use></svg></span>
           <h3>IMG to IMG (Editor)</h3>
         </div>
-        <p>Transform the displayed image with a prompt, right inside the Image Editor.</p>
+        <p>Modify the currently displayed image from the Image Editor sidebar.</p>
         <ul>
-          <li>Dedicated Image Editor sidebar panel</li>
-          <li>Adjustable megapixels &amp; steps</li>
-          <li>Auto-numbered output: IMG_to_IMG.001…</li>
+          <li>Auto-numbered outputs (<code>IMG_to_IMG.001</code>…)</li>
+          <li><strong>Send to VID to VID</strong> button passes the image directly to FirstFrame</li>
         </ul>
-      </article>
-
-      <article class="card purple">
-        <div class="card-head">
-          <span class="card-icon"><svg class="icon"><use href="#i-puzzle"></use></svg></span>
-          <h3>LoRA Support</h3>
-          <a class="watch-btn" onclick="openYT('3SKgXOsP-20'); return false;" href="#"><svg class="icon icon-fill"><use href="#i-youtube"></use></svg>Watch</a>
+      
+        <div class="demo-media">
+          <video class="preview-video" muted loop playsinline preload="none" poster="assets/posters/2_IMG_to_IMG.webp" data-src="assets/videos/2_IMG_to_IMG.webm" aria-label="IMG to IMG preview"></video>
+          <button type="button" class="media-btn" aria-label="Play IMG to IMG preview"><svg class="icon icon-play"><use href="#i-play"></use></svg><svg class="icon icon-pause" viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="6" y="5" width="4" height="14"></rect><rect x="14" y="5" width="4" height="14"></rect></svg><span class="media-label">Preview</span></button>
         </div>
-        <p>Add LoRA models to your generation workflows.</p>
-        <ul>
-          <li>Open IMG to IMG / IMG to VID in ComfyUI WebUI</li>
-          <li>Add your LoRA node(s) and save the API workflow</li>
-          <li>Your LoRA stack is now applied automatically in Blender</li>
-        </ul>
       </article>
 
-      <article class="card green">
-        <div class="card-head">
-          <span class="card-icon"><svg class="icon"><use href="#i-globe"></use></svg></span>
-          <h3>TXT to HDRI</h3>
-          <a class="watch-btn" onclick="openYT('3269HnnFT5U'); return false;" href="#"><svg class="icon icon-fill"><use href="#i-youtube"></use></svg>Watch</a>
-        </div>
-        <p>Generate 360° panoramic HDRI environment maps from text prompts using FLUX.2-Klein + HDRI LoRA.</p>
-        <ul>
-          <li>Full equirectangular 360° panoramic output</li>
-          <li>Klein 9B HDRI LoRA — tuned for panoramic scenes</li>
-          <li>Apply directly as World environment in Blender</li>
-        </ul>
-      </article>
-
-      <article class="card orange">
-        <div class="card-head">
-          <span class="card-icon"><svg class="icon"><use href="#i-run"></use></svg></span>
-          <h3>TXT to RIG</h3>
-          <a class="watch-btn" onclick="openYT('NoPpgBmnq20'); return false;" href="#"><svg class="icon icon-fill"><use href="#i-youtube"></use></svg>Watch</a>
-        </div>
-        <p>Generate a humanoid rig with motion from a text prompt.</p>
-        <ul>
-          <li>Motion prompt → animated humanoid dummy</li>
-          <li>Auto-imported into scene as a rigged GLB</li>
-          <li>Auto First Person camera setup</li>
-          <li>Triggerable from AI Chat</li>
-        </ul>
-      </article>
-
-      <article class="card purple">
+      <article class="card comfy">
         <div class="card-head">
           <span class="card-icon"><svg class="icon"><use href="#i-sparkles"></use></svg></span>
           <h3>TXT to IMG</h3>
-          <a class="watch-btn" onclick="openYT('AbfF0QtKvw4'); return false;" href="#"><svg class="icon icon-fill"><use href="#i-youtube"></use></svg>Watch</a>
         </div>
-        <p>Generate images from text prompts. Result loads automatically into the Image Editor.</p>
+        <p>Generate images from text prompts directly into the Image Editor.</p>
         <ul>
-          <li>Z-Image Turbo, FLUX.2-Klein or KREA2 workflows</li>
-          <li>Adjustable steps, width &amp; height</li>
-          <li>Randomise Seed checkbox</li>
-          <li>Triggerable from AI Chat</li>
+          <li>Supports Z-Image Turbo, FLUX.2-Klein, and KREA2 workflows</li>
+          <li>Configurable resolution, steps, seed randomization, and chat batching</li>
+        </ul>
+      
+        <div class="demo-media">
+          <video class="preview-video" muted loop playsinline preload="none" poster="assets/posters/1_TXT_to_IMG.webp" data-src="assets/videos/1_TXT_to_IMG.webm" aria-label="TXT to IMG preview"></video>
+          <button type="button" class="media-btn" aria-label="Play TXT to IMG preview"><svg class="icon icon-play"><use href="#i-play"></use></svg><svg class="icon icon-pause" viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="6" y="5" width="4" height="14"></rect><rect x="14" y="5" width="4" height="14"></rect></svg><span class="media-label">Preview</span></button>
+        </div>
+      </article>
+
+      <article class="card comfy">
+        <div class="card-head">
+          <span class="card-icon"><svg class="icon"><use href="#i-film"></use></svg></span>
+          <h3>IMG / TXT / VID to VID</h3>
+        </div>
+        <p>Generate video clips with LTX 2.5 and auto-add results to the Video Sequencer.</p>
+        <ul>
+          <li>IMG to VID, TXT to VID, and IC-LoRA depth viewport VID to VID</li>
+          <li><strong>Render FirstFrame</strong> (Cycles/EEVEE) and built-in silent audio track for video loaders</li>
+        </ul>
+      
+        <div class="demo-duo">
+        <div class="demo-media">
+          <video class="preview-video" muted loop playsinline preload="none" poster="assets/posters/7_IMG_to_VID.webp" data-src="assets/videos/7_IMG_to_VID.webm" aria-label="IMG to VID preview"></video>
+          <button type="button" class="media-btn" aria-label="Play IMG to VID preview"><svg class="icon icon-play"><use href="#i-play"></use></svg><svg class="icon icon-pause" viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="6" y="5" width="4" height="14"></rect><rect x="14" y="5" width="4" height="14"></rect></svg><span class="media-label">Preview</span></button>
+        </div>
+        <div class="demo-media">
+          <video class="preview-video" muted loop playsinline preload="none" poster="assets/posters/6_TXT_to_VID.webp" data-src="assets/videos/6_TXT_to_VID.webm" aria-label="TXT to VID preview"></video>
+          <button type="button" class="media-btn" aria-label="Play TXT to VID preview"><svg class="icon icon-play"><use href="#i-play"></use></svg><svg class="icon icon-pause" viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="6" y="5" width="4" height="14"></rect><rect x="14" y="5" width="4" height="14"></rect></svg><span class="media-label">Preview</span></button>
+        </div>
+      </div>
+      </article>
+
+      <article class="card comfy">
+        <div class="card-head">
+          <span class="card-icon"><svg class="icon"><use href="#i-cube"></use></svg></span>
+          <h3>IMG to 3D</h3>
+        </div>
+        <p>Convert a 2D image into a textured 3D GLB mesh via Pixal3D.</p>
+        <ul>
+          <li>Imports the generated GLB with textures directly into the scene</li>
+          <li>Callable from the sidebar panel or via chat / MCP</li>
+        </ul>
+      
+        <div class="demo-media">
+          <video class="preview-video" muted loop playsinline preload="none" poster="assets/posters/3_IMG_to_3D.webp" data-src="assets/videos/3_IMG_to_3D.webm" aria-label="IMG to 3D preview"></video>
+          <button type="button" class="media-btn" aria-label="Play IMG to 3D preview"><svg class="icon icon-play"><use href="#i-play"></use></svg><svg class="icon icon-pause" viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="6" y="5" width="4" height="14"></rect><rect x="14" y="5" width="4" height="14"></rect></svg><span class="media-label">Preview</span></button>
+        </div>
+      </article>
+
+      <article class="card comfy">
+        <div class="card-head">
+          <span class="card-icon"><svg class="icon"><use href="#i-globe"></use></svg></span>
+          <h3>TXT to HDRI</h3>
+        </div>
+        <p>Generate 360° equirectangular HDRI environments from text prompts.</p>
+        <ul>
+          <li>Uses FLUX.2-Klein with Klein 9B HDRI LoRA</li>
+          <li>Applies directly to the Blender World shader with Z-rotation control</li>
+        </ul>
+      
+        <div class="demo-media">
+          <video class="preview-video" muted loop playsinline preload="none" poster="assets/posters/5_TXT_to_HDRI.webp" data-src="assets/videos/5_TXT_to_HDRI.webm" aria-label="TXT to HDRI preview"></video>
+          <button type="button" class="media-btn" aria-label="Play TXT to HDRI preview"><svg class="icon icon-play"><use href="#i-play"></use></svg><svg class="icon icon-pause" viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="6" y="5" width="4" height="14"></rect><rect x="14" y="5" width="4" height="14"></rect></svg><span class="media-label">Preview</span></button>
+        </div>
+      </article>
+
+      <article class="card comfy">
+        <div class="card-head">
+          <span class="card-icon"><svg class="icon"><use href="#i-puzzle"></use></svg></span>
+          <h3>LoRA Support</h3>
+        </div>
+        <p>Use custom ComfyUI LoRA models in your generation workflows.</p>
+        <ul>
+          <li>Edit the workflow in ComfyUI WebUI, add LoRA nodes, and save API JSON</li>
+          <li>Saved LoRA stacks are applied automatically on subsequent runs</li>
         </ul>
       </article>
 
-      <article class="card purple">
+      <article class="card comfy">
+        <div class="card-head">
+          <span class="card-icon"><svg class="icon"><use href="#i-run"></use></svg></span>
+          <h3>TXT to RIG</h3>
+        </div>
+        <p>Generate an animated humanoid skeleton from a motion text prompt (HY-Motion).</p>
+        <ul>
+          <li>Imports an animated GLB dummy rig ready for retargeting</li>
+          <li>Supports auto-offset, prompt label, and first-person camera options</li>
+        </ul>
+      
+        <div class="demo-media">
+          <video class="preview-video" muted loop playsinline preload="none" poster="assets/posters/8_TXT_to_RIG.webp" data-src="assets/videos/8_TXT_to_RIG.webm" aria-label="TXT to RIG preview"></video>
+          <button type="button" class="media-btn" aria-label="Play TXT to RIG preview"><svg class="icon icon-play"><use href="#i-play"></use></svg><svg class="icon icon-pause" viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="6" y="5" width="4" height="14"></rect><rect x="14" y="5" width="4" height="14"></rect></svg><span class="media-label">Preview</span></button>
+        </div>
+      </article>
+
+      <article class="card comfy">
         <div class="card-head">
           <span class="card-icon"><svg class="icon"><use href="#i-figure"></use></svg></span>
-          <h3>IMG to RIG (Humanoid)</h3>
+          <h3>IMG, VID &amp; MESH to RIG</h3>
         </div>
-        <p>Generate rigged humanoid characters from images.</p>
+        <p>Three additional rigging workflows for images, videos, and existing meshes.</p>
         <ul>
-          <li>Image input → still posed humanoid dummy rigged with bones</li>
-          <li>Auto-imported as GLB with armature</li>
-          <li>Accessible from sidebar panel</li>
+          <li><strong>IMG to RIG (Humanoid):</strong> posed rigged humanoid GLB from Image Editor</li>
+          <li><strong>VID to RIG:</strong> animated rig extracted from a video file</li>
+          <li><strong>MESH to RIG:</strong> automatic bones and skin weights via SkinTokens</li>
         </ul>
-      </article>
-
-      <article class="card green">
-        <div class="card-head">
-          <span class="card-icon"><svg class="icon"><use href="#i-video"></use></svg></span>
-          <h3>VID to RIG</h3>
+      
+        <div class="demo-media">
+          <video class="preview-video" muted loop playsinline preload="none" poster="assets/posters/4_IMG_to_RIG.webp" data-src="assets/videos/4_IMG_to_RIG.webm" aria-label="IMG to RIG preview"></video>
+          <button type="button" class="media-btn" aria-label="Play IMG to RIG preview"><svg class="icon icon-play"><use href="#i-play"></use></svg><svg class="icon icon-pause" viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="6" y="5" width="4" height="14"></rect><rect x="14" y="5" width="4" height="14"></rect></svg><span class="media-label">Preview</span></button>
         </div>
-        <p>Generate rigged animation from video input.</p>
-        <ul>
-          <li>Load video → process through ComfyUI</li>
-          <li>Animated character matching video motion</li>
-          <li>Simplified video loading workflow</li>
-        </ul>
-      </article>
-
-      <article class="card blue">
-        <div class="card-head">
-          <span class="card-icon"><svg class="icon"><use href="#i-mesh"></use></svg></span>
-          <h3>MESH to RIG</h3>
-        </div>
-        <p>Adds automatic bones to any existing mesh — humanoids, animals, creatures.</p>
-        <ul>
-          <li>Works on your current scene geometry</li>
-          <li>Auto-weight painting and bone binding</li>
-          <li>GLB export with full rig</li>
-        </ul>
       </article>
     </div>
   </section>
 
-  <!-- ── Key Capabilities ──────────────────────────────────── -->
-  <section class="section section-anchor reveal" id="capabilities">
-    <div class="section-head">
-      <h2 class="section-title">Key Capabilities</h2>
-      <p class="section-sub">Designed to stay out of your way.</p>
-    </div>
-
-    <div class="caps">
-      <div class="cap">
-        <span class="cap-icon"><svg class="icon"><use href="#i-bolt"></use></svg></span>
-        <h4>Non-Blocking</h4>
-        <p>Background threads keep Blender responsive</p>
-      </div>
-      <div class="cap">
-        <span class="cap-icon"><svg class="icon"><use href="#i-film"></use></svg></span>
-        <h4>VSE Integration</h4>
-        <p>Videos auto-add to Video Sequencer</p>
-      </div>
-      <div class="cap">
-        <span class="cap-icon"><svg class="icon"><use href="#i-layers"></use></svg></span>
-        <h4>Modular UI</h4>
-        <p>Toggle panels to reduce clutter</p>
-      </div>
-      <div class="cap">
-        <span class="cap-icon"><svg class="icon"><use href="#i-box"></use></svg></span>
-        <h4>Comfy Kitchen</h4>
-        <p>Native fast attention, no extra wheels</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Requirements ──────────────────────────────────────── -->
-  <section class="section section-anchor reveal" id="requirements">
+  <!-- ═══════════════════════════════════════════════════════════
+       3. REQUIREMENTS
+       ═══════════════════════════════════════════════════════════ -->
+  <section class="section" id="requirements">
     <div class="section-head">
       <h2 class="section-title">Requirements</h2>
-      <p class="section-sub">What you need before getting started.</p>
     </div>
 
-    <div class="grid req-grid">
-      <article class="card req-block">
-        <h3><span class="req-icon"><svg class="icon"><use href="#i-monitor"></use></svg></span>System</h3>
+    <div class="grid grid-3">
+      <article class="card">
+        <h3>System</h3>
         <ul class="req-list">
-          <li><span class="req-check"><svg class="icon"><use href="#i-check"></use></svg></span> Windows</li>
-          <li><span class="req-check"><svg class="icon"><use href="#i-check"></use></svg></span> Blender 5.2 LTS (untested on prior)</li>
-          <li><span class="req-check"><svg class="icon"><use href="#i-check"></use></svg></span> NVIDIA GPU with 16+ GB VRAM recommended</li>
+          <li><span class="req-dot"><svg class="icon"><use href="#i-check"></use></svg></span> Windows 10 / 11 (64-bit)</li>
+          <li><span class="req-dot"><svg class="icon"><use href="#i-check"></use></svg></span> Blender 5.2 LTS</li>
+          <li><span class="req-dot"><svg class="icon"><use href="#i-check"></use></svg></span> NVIDIA GPU with 16+ GB VRAM (recommended for ComfyUI)</li>
         </ul>
       </article>
 
-      <article class="card req-block">
-        <h3><span class="req-icon"><svg class="icon"><use href="#i-network"></use></svg></span>MCP Server <span class="opt">(Optional)</span></h3>
+      <article class="card">
+        <h3>Agentic AI (Chat / MCP)</h3>
         <ul class="req-list">
-          <li><span class="req-check"><svg class="icon"><use href="#i-check"></use></svg></span> Network access for HTTP (default port: 9876)</li>
-          <li><span class="req-check"><svg class="icon"><use href="#i-check"></use></svg></span> Optional: API key for authentication</li>
+          <li><span class="req-dot"><svg class="icon"><use href="#i-check"></use></svg></span> <strong>OpenRouter:</strong> API key + internet connection</li>
+          <li><span class="req-dot"><svg class="icon"><use href="#i-check"></use></svg></span> <strong>Unsloth Studio:</strong> local installation (auto-discovered)</li>
+          <li><span class="req-dot"><svg class="icon"><use href="#i-check"></use></svg></span> <strong>MCP Server:</strong> local TCP port access (default <code>9876</code>)</li>
         </ul>
       </article>
 
-      <article class="card req-block">
-        <h3><span class="req-icon"><svg class="icon"><use href="#i-chat"></use></svg></span>Chat <span class="opt">(Optional)</span></h3>
+      <article class="card">
+        <h3>ComfyUI Workflows</h3>
         <ul class="req-list">
-          <li><span class="req-check"><svg class="icon"><use href="#i-check"></use></svg></span> <strong>OpenRouter:</strong> API key + internet</li>
-          <li><span class="req-check"><svg class="icon"><use href="#i-check"></use></svg></span> <strong>Unsloth Studio:</strong> local — auto-discovers llama-server port, auto-detects model &amp; ctx length (leave Model ID empty)</li>
+          <li><span class="req-dot"><svg class="icon"><use href="#i-check"></use></svg></span> Visual C++ Redistributable (x64)</li>
+          <li><span class="req-dot"><svg class="icon"><use href="#i-check"></use></svg></span> Windows PowerShell 7</li>
+          <li><span class="req-dot"><svg class="icon"><use href="#i-check"></use></svg></span> Up-to-date NVIDIA GPU drivers</li>
         </ul>
       </article>
     </div>
   </section>
 
-  <!-- ── Installation ──────────────────────────────────────── -->
-  <section class="section section-anchor reveal" id="installation">
+  <!-- ═══════════════════════════════════════════════════════════
+       4. INSTALLATION
+       ═══════════════════════════════════════════════════════════ -->
+  <section class="section" id="installation">
     <div class="section-head">
       <h2 class="section-title">Installation</h2>
-      <p class="section-sub">Four steps to get everything running.</p>
+      <p class="section-sub">Install the main extension first. The Assets Library and ComfyUI setup are both optional depending on which features you plan to use.</p>
     </div>
 
     <div class="steps">
       <div class="step">
         <div class="step-num">1</div>
-        <div class="step-body">
+        <div>
           <h3>Install the Extension</h3>
           <ol>
-            <li>Download the OpenBlender extension package</li>
-            <li>Blender → <code>Edit → Preferences → Extensions</code></li>
-            <li>Click <strong>"Install from Disk"</strong>, select the <code>.zip</code></li>
-            <li>Enable the extension by checking the checkbox</li>
+            <li>Download the OpenBlender extension <code>.zip</code> from <a href="https://crtcgi.gumroad.com/l/OpenBlender" target="_blank">Gumroad</a>.</li>
+            <li>In Blender: <code>Edit → Preferences → Extensions</code> (or <code>Add-ons</code>) → <strong>Install from Disk</strong> → select the <code>.zip</code>.</li>
+            <li>Enable <strong>OpenBlender</strong>.</li>
           </ol>
         </div>
       </div>
 
       <div class="step">
         <div class="step-num">2</div>
-        <div class="step-body">
-          <h3>Install ComfyUI <span class="opt">(AIO)</span></h3>
+        <div>
+          <h3>Install Assets Library <span class="opt">(Optional — Separate Download)</span></h3>
           <ol>
-            <li>Install <strong>Visual C++ Redistributable</strong>: <a href="https://aka.ms/vc14/vc_redist.x64.exe">aka.ms/vc14/vc_redist.x64.exe</a></li>
-            <li>Install <strong>Windows PowerShell 7</strong>: <a href="https://github.com/PowerShell/PowerShell/releases/download/v7.5.4/PowerShell-7.5.4-win-x64.msi">PowerShell-7.5.4-win-x64.msi</a></li>
-            <li>Update your <strong>NVIDIA drivers</strong> to the latest version</li>
-            <li>Blender → <code>Edit → Preferences → Add-ons → OpenBlender → ComfyUI Setup</code> → click <strong>"Install"</strong> — this installs ComfyUI and all required dependencies</li>
+            <li>Download the optional <code>OpenBlender_Assets_Library_v0.39.0.7z</code> file.</li>
+            <li>In Blender: <code>Edit → Preferences → Extensions / Add-ons → OpenBlender → Assets Library</code>.</li>
+            <li>Click <strong>Install Library (.7z / .zip)</strong> and select the archive. It extracts in the background into the addon directory with a progress bar (hover the <code>i</code> icon for details).</li>
           </ol>
         </div>
       </div>
 
       <div class="step">
         <div class="step-num">3</div>
-        <div class="step-body">
-          <h3>Set Up in Blender Preferences</h3>
-          <p>Open <code>Edit → Preferences → Add-ons → OpenBlender</code>:</p>
+        <div>
+          <h3>Install ComfyUI <span class="opt">(Optional — For Generative Panels)</span></h3>
           <ol>
-            <li><strong>Verify ComfyUI Installation</strong> — set your ComfyUI path (e.g. <code>D:\ComfyUI_windows_portable</code>)</li>
-            <li><strong>Configure</strong> <em>(Optional)</em> — set your AI provider (OpenRouter API key or Unsloth Studio; Model ID can be left empty for auto-detect)</li>
+            <li>Install <a href="https://aka.ms/vc14/vc_redist.x64.exe" target="_blank">Visual C++ Redistributable</a>, <a href="https://github.com/PowerShell/PowerShell/releases/download/v7.5.4/PowerShell-7.5.4-win-x64.msi" target="_blank">PowerShell 7</a>, and current NVIDIA drivers.</li>
+            <li>Open <code>Preferences → OpenBlender → ComfyUI Setup</code> and click <strong>Install</strong>.</li>
+            <li>Set and verify your ComfyUI path (e.g. <code>D:\ComfyUI_windows_portable</code>).</li>
           </ol>
         </div>
       </div>
 
       <div class="step">
         <div class="step-num">4</div>
-        <div class="step-body">
-          <h3>Update</h3>
+        <div>
+          <h3>Configure &amp; Update</h3>
           <ol>
-            <li>Check the <a href="https://crtcgi.gumroad.com/l/OpenBlender" target="_blank">addon's Gumroad page</a> for new versions and download updates</li>
-            <li>Replace the content of <code>Blender\5.2\extensions\user_default\openblender</code></li>
-            <li>Open Blender → <code>Preferences → Add-ons → OpenBlender → Verify ComfyUI Path → Instal Nodes / Dependencies / Models if missing </code> After a new update that brings new features</li>
+            <li>Under <strong>LLM Provider &amp; Chat</strong>, configure either OpenRouter (API key) or Unsloth Studio (leave Model ID empty for auto-detection).</li>
+            <li>To update later, replace the files in <code>Blender\5.2\extensions\user_default\openblender</code> while keeping your <code>Assets/</code> folder, then run <strong>Update Workflows</strong> and <strong>Check Nodes / Dependencies</strong> in Preferences if needed.</li>
           </ol>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ── Usage ─────────────────────────────────────────────── -->
-  <section class="section section-anchor reveal" id="usage">
+  <!-- ═══════════════════════════════════════════════════════════
+       5. USAGE
+       ═══════════════════════════════════════════════════════════ -->
+  <section class="section" id="usage">
     <div class="section-head">
       <h2 class="section-title">Usage</h2>
-      <p class="section-sub">Step-by-step guides for each module.</p>
     </div>
 
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="mcp">MCP Server</button>
-      <button class="tab-btn" data-tab="chat">Chat</button>
-      <button class="tab-btn" data-tab="i2i">Viewport to IMG</button>
-      <button class="tab-btn" data-tab="remix">IMG to IMG (Editor)</button>
-      <button class="tab-btn" data-tab="i2v">IMG to VID</button>
-      <button class="tab-btn" data-tab="ltx">VID/TXT/IMG to VID</button>
-      <button class="tab-btn" data-tab="i23">IMG to 3D</button>
-      <button class="tab-btn" data-tab="hdri">TXT to HDRI</button>
-      <button class="tab-btn" data-tab="rig">TXT to RIG</button>
-      <button class="tab-btn" data-tab="i2rig">IMG to RIG (Humanoid)</button>
-      <button class="tab-btn" data-tab="v2rig">VID to RIG</button>
-      <button class="tab-btn" data-tab="lora">LoRA Support</button>
+    <div class="usage-groups">
+      <div class="tab-group">
+        <span class="tab-group-lbl agent">Agentic AI</span>
+        <button class="tab-btn active" data-tab="chat">AI Chat</button>
+        <button class="tab-btn" data-tab="mcp">MCP Server</button>
+      </div>
+      <div class="tab-group comfy-group">
+        <span class="tab-group-lbl comfy">ComfyUI</span>
+        <button class="tab-btn" data-tab="i2i">Viewport to IMG</button>
+        <button class="tab-btn" data-tab="remix">IMG to IMG</button>
+        <button class="tab-btn" data-tab="t2i">TXT to IMG</button>
+        <button class="tab-btn" data-tab="vid">Video (LTX 2.5)</button>
+        <button class="tab-btn" data-tab="i23">IMG to 3D</button>
+        <button class="tab-btn" data-tab="hdri">TXT to HDRI</button>
+        <button class="tab-btn" data-tab="rig">Rigging</button>
+        <button class="tab-btn" data-tab="lora">LoRA Support</button>
+      </div>
     </div>
 
-    <div class="panel active" id="tab-mcp">
+    <div class="panel active" id="tab-chat">
+      <div class="panel-head">
+        <h3>AI Chat</h3>
+      </div>
+      <p class="sub">Floating chat window inside Blender.</p>
+      <ol>
+        <li>Enable the Chat panel in Preferences and pick OpenRouter or Unsloth Studio.</li>
+        <li>Click the floating chat button; the bottom bar shows the active model and context usage.</li>
+        <li>Attach images with the chip button or <kbd>Ctrl+V</kbd>, toggle thinking text with <em>think</em>, and send messages while busy to queue them.</li>
+      </ol>
+      <p class="note">Long chats summarize older messages automatically so you don't hit context limits, while still letting the agent search earlier messages when needed.</p>
+    </div>
+
+    <div class="panel" id="tab-mcp">
       <div class="panel-head">
         <h3>MCP Server</h3>
-        <a class="watch-btn" onclick="openYT('9Hh06-5dWIg'); return false;" href="#"><svg class="icon icon-fill"><use href="#i-youtube"></use></svg>Watch</a>
       </div>
-      <p class="sub">Remote Blender control via HTTP/SSE.</p>
+      <p class="sub">Expose Blender to external MCP clients over local HTTP or SSE.</p>
       <ol>
-        <li>Open sidebar panel (<code>N</code> key → OpenBlender tab)</li>
-        <li>Click <strong>"Start Server"</strong></li>
-        <li>Connect MCP client to <code>http://localhost:9876/sse</code></li>
+        <li>Press <kbd>N</kbd> in the 3D Viewport → open the <strong>OpenBlender</strong> tab.</li>
+        <li>Click <strong>Start Server</strong> (default port <code>9876</code>).</li>
+        <li>Connect your client to <code>http://127.0.0.1:9876/mcp</code> (Streamable HTTP) or <code>http://127.0.0.1:9876/sse</code> (legacy SSE).</li>
       </ol>
-    </div>
-
-    <div class="panel" id="tab-chat">
-      <div class="panel-head">
-        <h3>AI Chat — Harness</h3>
-        <a class="watch-btn" onclick="openYT('jR-NOhpZ6aM'); return false;" href="#"><svg class="icon icon-fill"><use href="#i-youtube"></use></svg>Watch</a>
-        <a class="watch-btn" onclick="openYT('AbfF0QtKvw4'); return false;" href="#"><svg class="icon icon-fill"><use href="#i-youtube"></use></svg>Watch</a>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><code>{
+  "mcpServers": {
+    "openblender": {
+      "url": "http://127.0.0.1:9876/mcp"
+    }
+  }
+}</code></pre>
       </div>
-      <p class="sub">Agent harness inside Blender — TUI floating overlay (opencode/hermes-style), not a simple chat.</p>
-      <ol>
-        <li>Enable the Chat panel in addon Preferences</li>
-        <li>Configure provider: <strong>OpenRouter</strong> (API key) or <strong>Unsloth Studio</strong> (local, auto-discovers port &amp; model)</li>
-        <li>Click the floating chat button — statusline shows <code>model · ctx used/total (%) · compactions</code></li>
-      </ol>
-      <p class="note">Harness notes: thinking streams live as <code>▾ reasoning</code> (rolling last-10 tail), then collapses to <code>▸ reasoning</code> per message (global <em>think</em> toggle). Long tasks auto-compact at 80% context, queue while busy, and run up to 200 tool rounds with stall detection — cancel anytime. Unsloth Studio model/reload is picked up automatically.</p>
-      <h4>Vision &amp; Image Attachments</h4>
-      <p>The AI chat supports <strong>vision-capable models</strong> for analysing images directly inside Blender. Vision is auto-detected — screenshot/viewport tools are only offered to the agent when the model actually accepts images.</p>
-      <ol>
-        <li>Attach an image to any prompt (attachment chip or <code>Ctrl+V</code> in the floating chat)</li>
-        <li>Or ask the agent to look at Blender: <code>"take a screenshot and tell me what's wrong with my lighting"</code></li>
-        <li>The agent can also read the current Image Editor image (<code>capture_image_editor</code>) or the viewport (<code>capture_viewport</code>)</li>
-      </ol>
-      <p class="note">Requires a vision-capable model. Images are sent as compressed JPEG to stay within context limits.</p>
-      <h4>Batch Generation</h4>
-      <p>Request <strong>multiple images at once</strong> for keyframe sequences:</p>
-      <ul>
-        <li><code>"Generate 3 continuous keyframes of Batman — first, middle, and end frames"</code></li>
-        <li><code>"Create 5 variations of a mountain landscape"</code></li>
-      </ul>
-      <p class="note">Chat can be used to rewrite / refine your prompts.</p>
+      <p class="note">If an API key is configured in Preferences, include <code>Authorization: Bearer &lt;your-key&gt;</code> in client headers.</p>
     </div>
 
     <div class="panel" id="tab-i2i">
       <div class="panel-head">
         <h3>Viewport to IMG</h3>
-        <a class="watch-btn" onclick="openYT('DjT8QRseAm4'); return false;" href="#"><svg class="icon icon-fill"><use href="#i-youtube"></use></svg>Watch</a>
       </div>
-      <p class="sub">Generate images from your viewport.</p>
-      <h4>Manual Mode</h4>
+      <p class="sub">Generate images from the 3D Viewport.</p>
       <ol>
-        <li>Set mode to <strong>"Run"</strong> in sidebar</li>
-        <li>Adjust parameters → click <strong>"Generate"</strong></li>
+        <li>Select <strong>Run</strong> (manual) or <strong>Run (on change)</strong> (auto-triggers when viewport input is released).</li>
+        <li>Set prompt, megapixels, and steps, then click <strong>Generate</strong> or <strong>Start</strong>.</li>
       </ol>
-      <h4>On-Change Mode</h4>
-      <ol>
-        <li>Set mode to <strong>"Run (on change)"</strong> → click <strong>"Start"</strong></li>
-        <li>Modify viewport — generation triggers when inputs are released</li>
-      </ol>
-      <p class="note"><strong>Output:</strong> Images appear in Image Editor as <code>Result</code>, <code>Result_001</code>, <code>Result_002</code>…</p>
+      <p class="note">Outputs appear in the Image Editor as <code>Result</code>, <code>Result_001</code>, <code>Result_002</code>…</p>
     </div>
 
-    <div class="panel" id="tab-i2v">
+    <div class="panel" id="tab-remix">
       <div class="panel-head">
-        <h3>IMG to VID</h3>
-        <a class="watch-btn" onclick="openYT('M0ORqUfnTdo'); return false;" href="#"><svg class="icon icon-fill"><use href="#i-youtube"></use></svg>Watch</a>
+        <h3>IMG to IMG (Image Editor)</h3>
       </div>
-      <p class="sub">Generate videos from a starting image using LTX 2.5.</p>
+      <p class="sub">Transform any image displayed in the Image Editor.</p>
       <ol>
-        <li>Display the start image in the <strong>Image Editor</strong></li>
-        <li>Open the <strong>IMG to VID</strong> panel (<code>N</code> key → OpenBlender tab)</li>
-        <li>Enter a motion prompt, set Frame Count and Megapixels</li>
-        <li>Click <strong>"Generate Video"</strong></li>
+        <li>Open an image in the Image Editor and press <kbd>N</kbd> → <strong>OpenBlender → IMG to IMG</strong>.</li>
+        <li>Enter a prompt, adjust megapixels and steps, and click <strong>Generate</strong>.</li>
+        <li>Optionally click <strong>Send to VID to VID</strong> to assign the output to the VID to VID FirstFrame slot.</li>
       </ol>
-      <p class="note">The generated video auto-adds to the Video Sequencer if the scene is selected.</p>
-      <h4>AI Video Prompt Generation</h4>
-      <p>Ask the <strong>AI Chat</strong> to write a motion-focused video prompt from your start image — with a vision-capable model it can see the current Image Editor image and describe subject motion, camera motion, and lighting changes.</p>
     </div>
 
-    <div class="panel" id="tab-ltx">
+    <div class="panel" id="tab-t2i">
       <div class="panel-head">
-        <h3>VID / TEXT / IMG to VID</h3>
-        <a class="watch-btn" onclick="openYT('eRjTDTA6cVQ'); return false;" href="#"><svg class="icon icon-fill"><use href="#i-youtube"></use></svg>Watch</a>
+        <h3>TXT to IMG</h3>
       </div>
-      <p class="sub">Generate videos from text, image, or video inputs using LTX 2.5.</p>
-      <h4>Text to Video</h4>
+      <p class="sub">Generate images from text using Z-Image Turbo, FLUX.2-Klein, or KREA2.</p>
       <ol>
-        <li>Open the <strong>OpenBlender</strong> sidebar panel (image editor) (<code>N</code> key → OpenBlender tab)</li>
-        <li>Select the <strong>TXT to VID</strong> pannel</li>
-        <li>Enter a text prompt describing the scene and motion</li>
-        <li>Click <strong>"Generate"</strong></li>
+        <li>Choose the active TXT to IMG workflow in Preferences.</li>
+        <li>Open the <strong>TXT to IMG</strong> panel (<kbd>N</kbd> → OpenBlender), set prompt, width, height, and steps, then click <strong>Generate</strong>.</li>
       </ol>
-      <h4>IC-LoRA Depth Control</h4>
-      <p>The IC-LoRA depth model gives LTX 2.5 structural guidance for consistent motion across frames. Models are downloaded automatically on first use.</p>
+    </div>
+
+    <div class="panel" id="tab-vid">
+      <div class="panel-head">
+        <h3>Video (LTX 2.5)</h3>
+      </div>
+      <p class="sub">IMG to VID, TXT to VID, and IC-LoRA Depth VID to VID.</p>
+      <ol>
+        <li><strong>IMG to VID / TXT to VID:</strong> Display a start image in the Image Editor (for IMG to VID), enter a motion prompt, set frame count and megapixels, and click <strong>Generate</strong>.</li>
+        <li><strong>VID to VID:</strong> Animate your viewport camera or scene, optionally click <strong>Render FirstFrame</strong> or send an image from <strong>IMG to IMG</strong>, then click <strong>Generate</strong>.</li>
+      </ol>
+      <p class="note">Generated clips are added automatically to the Video Sequencer.</p>
     </div>
 
     <div class="panel" id="tab-i23">
       <div class="panel-head">
         <h3>IMG to 3D</h3>
-        <a class="watch-btn" onclick="openYT('qTnr2gWNEo8'); return false;" href="#"><svg class="icon icon-fill"><use href="#i-youtube"></use></svg>Watch</a>
       </div>
-      <p class="sub">Convert 2D images to 3D GLB models via Pixal3D.</p>
+      <p class="sub">Convert a 2D image into a textured 3D GLB mesh via Pixal3D.</p>
       <ol>
-        <li>Import an image</li>
-        <li>Click <strong>"Start"</strong></li>
-        <li>3D model imports into Blender as GLB, with textures</li>
+        <li>Load an image in the <strong>IMG to 3D</strong> panel.</li>
+        <li>Click <strong>Generate Object from Image</strong> — the resulting GLB imports with textures into the scene.</li>
       </ol>
-    </div>
-
-    <div class="panel" id="tab-remix">
-      <div class="panel-head">
-        <h3>IMG to IMG (Editor)</h3>
-        <a class="watch-btn" onclick="openYT('eoYKnJ3uiXA'); return false;" href="#"><svg class="icon icon-fill"><use href="#i-youtube"></use></svg>Watch</a>
-      </div>
-      <p class="sub">Transform images from inside the Image Editor side panel.</p>
-      <ol>
-        <li>Open any image in the <strong>Image Editor</strong></li>
-        <li>Press <code>N</code> → find the <strong>OpenBlender</strong> tab in the sidebar</li>
-        <li>Set your <strong>Prompt</strong>, Megapixels, and Steps</li>
-        <li>Click <strong>"Generate"</strong></li>
-        <li>Result appears as <code>IMG_to_IMG.001</code>, <code>IMG_to_IMG.002</code>… in the Image Editor</li>
-      </ol>
-      <h4>MCP / AI Chat</h4>
-      <p>IMG to IMG is also available via the MCP server and AI Chat using the <code>trigger_remix</code> tool. Agents can transform any displayed image remotely with a text prompt.</p>
-      <h4>Image Capture</h4>
-      <p>Request the current state as an image:</p>
-      <ul>
-        <li><code>"Send me the current image"</code> → Agent calls <code>capture_image_editor</code></li>
-        <li><code>"Show me the viewport"</code> → Agent calls <code>capture_viewport</code></li>
-      </ul>
-      <p class="note">Both return base64 JPEG images that the agent can display in the chat.</p>
     </div>
 
     <div class="panel" id="tab-hdri">
       <div class="panel-head">
         <h3>TXT to HDRI</h3>
-        <a class="watch-btn" onclick="openYT('nuRXaxcnNGU'); return false;" href="#"><svg class="icon icon-fill"><use href="#i-youtube"></use></svg>Watch</a>
       </div>
-      <p class="sub">Generate 360° equirectangular HDRI environment maps from text prompts using FLUX.2-Klein + Klein 9B HDRI LoRA.</p>
+      <p class="sub">Generate 360° equirectangular HDRIs with FLUX.2-Klein + Klein 9B HDRI LoRA.</p>
       <ol>
-        <li>Set viewport shading to <strong>Material Preview</strong> or <strong>Rendered</strong> so the environment is visible</li>
-        <li>In <strong>Properties → World</strong>, ensure a World data block exists — click <strong>"New"</strong> if the slot is empty</li>
-        <li>Open the <strong>OpenBlender</strong> sidebar panel (<code>N</code> key → OpenBlender tab)</li>
-        <li>Enter a <strong>Prompt</strong> describing the environment</li>
-        <li>Set <strong>Megapixels</strong> and <strong>Steps</strong></li>
-        <li>Click <strong>"Generate HDRI"</strong></li>
-        <li>The generated panorama is automatically applied to the scene World as an environment texture</li>
+        <li>Set viewport shading to <strong>Material Preview</strong> or <strong>Rendered</strong>.</li>
+        <li>Open <strong>TXT to HDRI</strong> (<kbd>N</kbd> → OpenBlender), enter an environment prompt, set megapixels and steps, and click <strong>Generate HDRI</strong>.</li>
       </ol>
     </div>
 
     <div class="panel" id="tab-rig">
       <div class="panel-head">
-        <h3>TXT to RIG</h3>
-        <a class="watch-btn" onclick="openYT('NoPpgBmnq20'); return false;" href="#"><svg class="icon icon-fill"><use href="#i-youtube"></use></svg>Watch</a>
+        <h3>Rigging Workflows</h3>
       </div>
-      <p class="sub">Generate a humanoid dummy rig with motion from a text prompt using HY-Motion. The output is a generic animated skeleton — not a character with specific appearance or textures.</p>
-      <ol>
-        <li>In Blender, open the <strong>sidebar</strong> (<kbd>N</kbd>) → <strong>OpenBlender</strong> tab → <strong>TXT to RIG</strong> panel</li>
-        <li>Enter a text prompt describing the <strong>motion</strong> (e.g. "walking forward", "jumping", "waving hand")</li>
-        <li>Click <strong>"Generate"</strong> — HY-Motion runs in ComfyUI and produces an animated GLB</li>
-        <li>The humanoid dummy rig is automatically imported into the scene</li>
-      </ol>
-      <h4>Tips</h4>
+      <p class="sub">TXT to RIG, IMG to RIG (Humanoid), VID to RIG, and MESH to RIG.</p>
       <ul>
-        <li>Prompts should describe <strong>motion only</strong> — HY-Motion outputs a generic humanoid skeleton regardless of character description</li>
-        <li>Use it as an animation base: retarget the motion onto your own character rig</li>
-        <li>The AI Chat can trigger generation via the <code>trigger_txt_to_rig</code> MCP tool</li>
-        <li>Models are downloaded from Blender Preferences</li>
+        <li><strong>TXT to RIG:</strong> Enter a plain motion prompt (e.g. <code>"a person is walking forward"</code>) to import an animated humanoid dummy GLB.</li>
+        <li><strong>IMG to RIG (Humanoid):</strong> Display a humanoid image in the Image Editor and generate a posed rigged GLB.</li>
+        <li><strong>VID to RIG:</strong> Select a video file showing human motion to generate a matching animated rig.</li>
+        <li><strong>MESH to RIG:</strong> Select an existing mesh in the scene to generate bones and skin weights automatically.</li>
       </ul>
     </div>
 
     <div class="panel" id="tab-lora">
       <div class="panel-head">
         <h3>LoRA Support</h3>
-        <a class="watch-btn" onclick="openYT('3SKgXOsP-20'); return false;" href="#"><svg class="icon icon-fill"><use href="#i-youtube"></use></svg>Watch</a>
       </div>
-      <p class="sub">Add LoRA models to your generation workflows.</p>
+      <p class="sub">Add custom LoRAs to any ComfyUI workflow.</p>
       <ol>
-        <li>Open your <strong>IMG to IMG</strong> or <strong>IMG to VID</strong> workflow in <strong>ComfyUI WebUI</strong></li>
-        <li>Add your LoRA node(s) to the workflow graph</li>
-        <li>Save the API workflow as <code>.json</code></li>
-        <li>Your LoRA stack is now applied automatically in Blender on every generation</li>
+        <li>Open the target workflow in ComfyUI WebUI, add your LoRA node(s), and save the API workflow <code>.json</code>.</li>
+        <li>Subsequent runs from Blender apply the saved LoRA stack automatically.</li>
       </ol>
-      <p class="note">Any ComfyUI-compatible LoRA works. Stack multiple LoRAs in a single workflow. Find models at <a href="https://civitai.green/user/pgc" target="_blank">CivitAI</a>.</p>
-    </div>
-
-    <div class="panel" id="tab-i2rig">
-      <div class="panel-head">
-        <h3>IMG to RIG (Humanoid)</h3>
-      </div>
-      <p class="sub">Generate a rigged humanoid from the image shown in the Image Editor.</p>
-      <ol>
-        <li>Enable the IMG to RIG (Humanoid) panel in addon Preferences</li>
-        <li>Display a humanoid image in the <strong>Image Editor</strong></li>
-        <li>Open the sidebar → OpenBlender → IMG to RIG (Humanoid)</li>
-        <li>Click <strong>Generate Rig from Image</strong> — rigged GLB imports into scene</li>
-      </ol>
-    </div>
-
-    <div class="panel" id="tab-v2rig">
-      <div class="panel-head">
-        <h3>VID to RIG</h3>
-      </div>
-      <p class="sub">Generate rigged animation from video.</p>
-      <ol>
-        <li>Enable the VID to RIG panel in addon Preferences</li>
-        <li>Open the sidebar → OpenBlender → VID to RIG</li>
-        <li>Load a video file showing human motion</li>
-        <li>Click <strong>Generate</strong> — animated rig imports into scene</li>
-      </ol>
+      <p class="note">Stock workflows can be synced anytime via Preferences → <strong>Update Workflows</strong> (<a href="https://github.com/PGCRT/OpenBlender-Workflows" target="_blank">OpenBlender-Workflows</a>).</p>
     </div>
   </section>
 
-  <!-- ── Configuration ─────────────────────────────────────── -->
-  <section class="section section-anchor reveal" id="configuration">
+  <!-- ═══════════════════════════════════════════════════════════
+       6. CONFIGURATION & MCP API
+       ═══════════════════════════════════════════════════════════ -->
+  <section class="section" id="api">
     <div class="section-head">
-      <h2 class="section-title">Configuration</h2>
-      <p class="section-sub">Access via <code>Edit → Preferences → Add-ons → OpenBlender</code>. ComfyUI starts automatically when a job needs it (manual start also works).</p>
+      <h2 class="section-title">Configuration &amp; MCP API</h2>
+      <p class="section-sub">Preferences live under <code>Edit → Preferences → Extensions / Add-ons → OpenBlender</code>.</p>
     </div>
 
     <div class="grid grid-2">
-      <article class="card config-card">
-        <h3><span class="cfg-icon"><svg class="icon"><use href="#i-plug"></use></svg></span>MCP Server</h3>
+      <article class="card">
+        <h3>MCP Server</h3>
         <div class="cfg-row"><span class="k">Port</span><span class="v">9876</span></div>
-        <div class="cfg-row"><span class="k">API Key</span><span class="v">optional</span></div>
-        <div class="cfg-row"><span class="k">Auto Start</span><span class="v">on/off</span></div>
-        <div class="cfg-row"><span class="k">Uses with</span><span class="v">Hermes/OpenCode, Claude Code etc..</span></div>
+        <div class="cfg-row"><span class="k">API Key</span><span class="v">optional (Bearer token)</span></div>
+        <div class="cfg-row"><span class="k">Auto Start</span><span class="v">on / off</span></div>
+        <div class="cfg-row"><span class="k">Allow Remote Access</span><span class="v">off by default (127.0.0.1)</span></div>
       </article>
 
-      <article class="card config-card">
-        <h3><span class="cfg-icon"><svg class="icon"><use href="#i-cpu"></use></svg></span>LLM Provider</h3>
+      <article class="card">
+        <h3>LLM Provider</h3>
         <div class="cfg-row"><span class="k">Provider</span><span class="v">OpenRouter / Unsloth Studio</span></div>
-        <div class="cfg-row"><span class="k">OR API Key</span><span class="v">your-key</span></div>
-        <div class="cfg-row"><span class="k">OR Model</span><span class="v">moonshotai/kimi-k2.5</span></div>
-        <div class="cfg-row"><span class="k">Unsloth Studio</span><span class="v">auto-detect port, model &amp; ctx</span></div>
+        <div class="cfg-row"><span class="k">Default OpenRouter Model</span><span class="v">moonshotai/kimi-k2.5</span></div>
+        <div class="cfg-row"><span class="k">Unsloth Studio</span><span class="v">auto port, model, ctx &amp; vision</span></div>
+        <div class="cfg-row"><span class="k">Auto-Compaction / Web Search</span><span class="v">configurable in Preferences</span></div>
       </article>
-    </div>
-  </section>
-
-  <!-- ── API Reference ─────────────────────────────────────── -->
-  <section class="section section-anchor reveal" id="api">
-    <div class="section-head">
-      <h2 class="section-title">API Reference <span class="label">MCP</span></h2>
-      <p class="section-sub">MCP Server endpoints and exposed Blender capabilities — 2,400+ tools covering the full bpy.ops API.</p>
     </div>
 
     <div class="api-list">
-      <div class="api-row"><span class="method get">GET</span><span class="api-path">/</span><span class="api-desc">Server status</span></div>
-      <div class="api-row"><span class="method get">GET</span><span class="api-path">/sse</span><span class="api-desc">SSE connection for MCP protocol</span></div>
-      <div class="api-row"><span class="method post">POST</span><span class="api-path">/message</span><span class="api-desc">Send messages to server</span></div>
+      <div class="api-row"><span class="method post">POST</span><span class="api-path">/mcp</span><span class="api-desc">Main MCP endpoint (Streamable HTTP)</span></div>
+      <div class="api-row"><span class="method get">GET</span><span class="api-path">/sse</span><span class="api-desc">Legacy SSE stream for older MCP clients</span></div>
+      <div class="api-row"><span class="method post">POST</span><span class="api-path">/messages</span><span class="api-desc">Message endpoint used with <code>/sse</code> sessions</span></div>
+      <div class="api-row"><span class="method get">GET</span><span class="api-path">/health</span><span class="api-desc">Health check returning server status and addon version</span></div>
+      <div class="api-row"><span class="method post">POST</span><span class="api-path">/v1/chat/completions</span><span class="api-desc">OpenAI-compatible chat endpoint</span></div>
     </div>
 
-    <div class="mcp-tags">
-      <span class="mcp-tag">Scene Manipulation</span>
-      <span class="mcp-tag">Object Creation</span>
-      <span class="mcp-tag">Object Modification</span>
-      <span class="mcp-tag">Material Editing</span>
-      <span class="mcp-tag">Rendering Control</span>
-      <span class="mcp-tag">Animation Tools</span>
-      <span class="mcp-tag">Viewport Operations</span>
+    <div class="callout">
+      <p><strong>Debug logging:</strong> Open <code>Window → Toggle System Console</code> and watch for <code>[OpenBlender]</code> and <code>[PostProcess]</code> log lines. Verify the MCP server is reachable via <code>http://127.0.0.1:9876/health</code>.</p>
     </div>
   </section>
 
-  <!-- ── Version History ───────────────────────────────────── -->
-  <section class="section section-anchor reveal" id="version">
+  <!-- ═══════════════════════════════════════════════════════════
+       7. CHANGELOG
+       ═══════════════════════════════════════════════════════════ -->
+  <section class="section" id="version">
     <div class="section-head">
-      <h2 class="section-title">Version History</h2>
+      <h2 class="section-title">Changelog</h2>
+      <p class="section-sub">Summary of recent releases (full notes in <code>CHANGELOG.txt</code>).</p>
     </div>
 
-    <div class="releases">
+    <div class="releases" id="releasesList">
       <article class="release">
+        <div class="release-head">
+          <span class="ver-tag">v0.39.0</span>
+          <span class="ver-date">2026-11-30</span>
+          <span class="ver-title">Agent Improvements, Anti-Tiling Materials, Dynamic Interiors, OB Scatter &amp; Optional Library Installer</span>
+        </div>
+        <ul class="ver-list">
+          <li>Added an optional Assets Library installer in Preferences (<code>Install Library</code> for <code>.7z</code> / <code>.zip</code> with live progress bar and info tooltip).</li>
+          <li>Added built-in anti-tiling shader nodes (<code>OB Uber Mapping</code>, <code>OB Color Variation</code>, <code>OB PBR Mixer</code>) and prioritized texture-based PBR materials for organic ground surfaces (<code>Assets/QMs</code>).</li>
+          <li>Rewrote procedural interiors to generate unique 2D BSP floorplans per project; upgraded OB Scatter into a full vanilla Blender 5.2 GeoScatter-grade engine (multi-surface, curvature/zone/splatmap/procedural vertex-group masks, biotic coupling, wind waves, camera frustum &amp; occlusion culling, and native Rigid Body physics settling).</li>
+          <li>Fixed duplicate vehicle rigs in Traffic and enabled viewport proxies, fast preview, and camera culling by default; added Crowds and native Volumetric Clouds.</li>
+          <li>Improved the AI agent loop with live auto-advancing plan checklists, fast textured viewport 2×2 preview checks (Cycles on demand), visual asset pickers, automatic starting lighting, and scene checkpoints.</li>
+        </ul>
+      </article>
+
+      <article class="release">
+        <div class="release-head">
+          <span class="ver-tag">v0.38.5</span>
+          <span class="ver-date">2026-09-23</span>
+          <span class="ver-title">VID to VID Audio Fix, Render FirstFrame &amp; IMG to IMG Bridge</span>
+        </div>
+        <ul class="ver-list">
+          <li>Viewport MP4 videos now include a silent audio track automatically so ComfyUI video loaders don't fail.</li>
+          <li>Added <strong>Render FirstFrame</strong> (uses active Cycles/EEVEE settings) and <strong>Send to VID to VID</strong> from IMG to IMG.</li>
+        </ul>
+      </article>
+
+      <article class="release old-release">
         <div class="release-head">
           <span class="ver-tag">v0.38.0</span>
-          <span class="ver-title">Blender 5.2 LTS Brain, Operator Toolset &amp; Agent Harness</span>
+          <span class="ver-date">2026-08-30</span>
+          <span class="ver-title">Blender 5.2 Docs, Full Toolset &amp; New Chat UI</span>
         </div>
-        <div class="ver-features">
-          <span class="ver-feat">Knowledge base rebuilt on Blender 5.2 LTS manual + API — instant search (~35x faster), creative-direction brain</span>
-          <span class="ver-feat">Full native operator toolset — 2,400+ MCP tools covering the whole bpy.ops API</span>
-          <span class="ver-feat">Rigging workflows — IMG to RIG (Humanoid), VID to RIG, MESH to RIG</span>
-          <span class="ver-feat">KREA2 text-to-image + LTX 2.5 video pipeline (IMG/TXT/VID to VID)</span>
-          <span class="ver-feat">Standalone OpenBlender-HyMotion-CRT &amp; OpenBlender-SkinTokens-CRT nodes — no isolated envs, faster HF downloads</span>
-          <span class="ver-feat">Workflows repo with one-click sync (PGCRT/OpenBlender-Workflows) + ComfyUI auto-launch (no WebUI pop-up)</span>
-          <span class="ver-feat">Unsloth Studio provider — auto-discovers llama-server port, auto-detects model &amp; context length</span>
-          <span class="ver-feat">Floating Chat harness UI — TUI style, role headers, statusline (model · ctx used/total · compactions)</span>
-          <span class="ver-feat">Live reasoning — reasoning_content → &lt;think&gt; streaming, rolling last-10 tail while live, collapsed ▸/▾ per message afterward</span>
-          <span class="ver-feat">Auto-compaction (opencode-style) — 60% exact count, 80% summarize &amp; resume; 200-iter cap with 4-round stall detection, no global timeout</span>
-          <span class="ver-feat">Context epochs, archive &amp; recall — evicted turns indexed (lexical search), forced recall on compaction, search_conversation tool</span>
-          <span class="ver-feat">Prompt queueing — send while running queues and drains automatically</span>
-          <span class="ver-feat">Self-healing tool calls — JSON repair, close-match suggestions, dedup of 3rd identical call, episodic failure memory</span>
-          <span class="ver-feat">Web search (opt-in, DuckDuckGo) + vision gating + image attachments in chat (chip / Ctrl+V)</span>
-          <span class="ver-feat">Knowledge &amp; efficiency — cache_prompt, tool subsetting + find_tool, usage-boost, runtime RNA, bpy-prefetch, conditional system prompt</span>
-          <span class="ver-feat">Self-verifying execute_python — scene diff attached; live agent harness tests (house/forest/tower) guard regressions</span>
-          <span class="ver-feat">UI standardization — unified Prompt / Settings / Generate panels, panel visibility groups, Remix → IMG to IMG rename</span>
-          <span class="ver-feat">Progress bar mirrors the ComfyUI sampler step by step, with the running node's name</span>
-        </div>
+        <ul class="ver-list">
+          <li>Updated built-in Blender docs and live checks to Blender 5.2 LTS.</li>
+          <li>Expanded MCP to cover all Blender operators, added IMG/VID/MESH to RIG, KREA2 text-to-image, LTX 2.5 video, Unsloth Studio support, and the new floating chat UI.</li>
+        </ul>
       </article>
 
-      <article class="release">
+      <article class="release old-release">
         <div class="release-head">
-          <span class="ver-tag">v0.37.0</span>
-          <span class="ver-title">AIO Simplification and MCP Retrieval Rewrite</span>
+          <span class="ver-tag">v0.26.0 – v0.37.0</span>
+          <span class="ver-title">Earlier Releases</span>
         </div>
-        <div class="ver-features">
-          <span class="ver-feat">Simplified ComfyUI installer flow</span>
-          <span class="ver-feat">Workflow update system</span>
-          <span class="ver-feat">Knowledge-based MCP search</span>
-        </div>
-      </article>
-
-      <article class="release">
-        <div class="release-head">
-          <span class="ver-tag">v0.36.3</span>
-          <span class="ver-title">Wheel Update for FlashAttention</span>
-        </div>
-        <div class="ver-features">
-          <span class="ver-feat">FlashAttention wheel update</span>
-          <span class="ver-feat">PyTorch 2.11 support</span>
-          <span class="ver-feat">LTX 2.3 model v1.1 update</span>
-        </div>
-      </article>
-
-      <article class="release">
-        <div class="release-head">
-          <span class="ver-tag">v0.36.2</span>
-          <span class="ver-title">IMG to IMG Reduce Latency</span>
-        </div>
-        <div class="ver-features">
-          <span class="ver-feat">Direct File Copy Upload (no HTTP overhead)</span>
-          <span class="ver-feat">Debounce 1.0s → 0.1s</span>
-        </div>
-      </article>
-
-      <article class="release">
-        <div class="release-head">
-          <span class="ver-tag">v0.36.1</span>
-          <span class="ver-title">Video Pipeline &amp; MCP Hardening</span>
-        </div>
-        <div class="ver-features">
-          <span class="ver-feat">TXT to VID</span>
-          <span class="ver-feat">1x IMG to VID</span>
-          <span class="ver-feat">3x IMG to VID (renamed)</span>
-          <span class="ver-feat">VID to VID</span>
-          <span class="ver-feat">Unused Models Checker</span>
-          <span class="ver-feat">ComfyUI Progress Bar</span>
-          <span class="ver-feat">MCP Localhost Default</span>
-          <span class="ver-feat">Allow Remote Access Preference</span>
-        </div>
-      </article>
-
-      <article class="release">
-        <div class="release-head">
-          <span class="ver-tag">v0.31.5</span>
-          <span class="ver-title">Model Paths &amp; Install UX</span>
-        </div>
-        <div class="ver-features">
-          <span class="ver-feat">Custom Model Paths</span>
-          <span class="ver-feat">Custom Stable Forks</span>
-          <span class="ver-feat">Per-file Download Progress</span>
-          <span class="ver-feat">Addon's Settings re-Organization</span>
-        </div>
-      </article>
-
-      <article class="release">
-        <div class="release-head">
-          <span class="ver-tag">v0.31.0</span>
-          <span class="ver-title">Feature &amp; Architecture Update</span>
-        </div>
-        <div class="ver-features">
-          <span class="ver-feat">TXT to RIG</span>
-          <span class="ver-feat">SKILL Improvements</span>
-          <span class="ver-feat">Codebase Reorganisation</span>
-          <span class="ver-feat">Light Installer</span>
-          <span class="ver-feat">Nodes/Deps/Models download from addon's settigns</span>
-        </div>
-      </article>
-
-      <article class="release">
-        <div class="release-head">
-          <span class="ver-tag">v0.30.1</span>
-          <span class="ver-title">Quality Update</span>
-        </div>
-        <div class="ver-features">
-          <span class="ver-feat">Improved IMG to VID Workflow base settings</span>
-          <span class="ver-feat">Vision / Keyframe Image Analysis</span>
-          <span class="ver-feat">AI Video Prompt from Keyframes</span>
-          <span class="ver-feat">Batch Generation — Continuous Keyframes</span>
-          <span class="ver-feat">Automatic Prompt Enhancement</span>
-          <span class="ver-feat">Motion-Focused Video Prompts</span>
-          <span class="ver-feat">MCP Skill Rewrite</span>
-          <span class="ver-feat">IMG to IMG MCP Tool</span>
-          <span class="ver-feat">Image Capture Tools (Editor &amp; Viewport)</span>
-        </div>
-      </article>
-
-      <article class="release">
-        <div class="release-head">
-          <span class="ver-tag">v0.30.0</span>
-          <span class="ver-title">Feature Update</span>
-        </div>
-        <div class="ver-features">
-          <span class="ver-feat">TXT to IMG Panel</span>
-          <span class="ver-feat">Randomise Seed — TXT to IMG</span>
-          <span class="ver-feat">Chat Auto-Display — TXT to IMG &amp; HDRI</span>
-          <span class="ver-feat">Sent to ComfyUI Agent Response</span>
-          <span class="ver-feat">Chat UI — Removed Role Labels</span>
-          <span class="ver-feat">Chat UI — Text Vertical Centering Fix</span>
-          <span class="ver-feat">ComfyUI Manager in Installer</span>
-        </div>
-      </article>
-
-      <article class="release">
-        <div class="release-head">
-          <span class="ver-tag">v0.29.0</span>
-          <span class="ver-title">Feature Update</span>
-        </div>
-        <div class="ver-features">
-          <span class="ver-feat">Instant WS Completion</span>
-          <span class="ver-feat">Workflow Config JSON</span>
-          <span class="ver-feat">Correct Output Node Resolution</span>
-          <span class="ver-feat">Interrupt Button</span>
-          <span class="ver-feat">Queue Position Display</span>
-          <span class="ver-feat">Graceful Stop</span>
-          <span class="ver-feat">Denoise Hidden for Flux-KLEIN</span>
-          <span class="ver-feat">Send to VID Frame Buttons</span>
-          <span class="ver-feat">WS Decompression Fix</span>
-          <span class="ver-feat">15 New MCP Tools (53 → 68 total)</span>
-          <span class="ver-feat">Lighting Tools</span>
-          <span class="ver-feat">Camera Cinematography Tools</span>
-          <span class="ver-feat">Shader Node Graph Tools</span>
-          <span class="ver-feat">Generation Pipeline Tools</span>
-        </div>
-      </article>
-
-      <article class="release">
-        <div class="release-head">
-          <span class="ver-tag">v0.28.2</span>
-          <span class="ver-title">Patch</span>
-        </div>
-        <div class="ver-features">
-          <span class="ver-feat">Randomise Seed — IMG to IMG</span>
-          <span class="ver-feat">HDRI workflow model name correction</span>
-        </div>
-      </article>
-
-      <article class="release">
-        <div class="release-head">
-          <span class="ver-tag">v0.28.0</span>
-          <span class="ver-title">Feature Update</span>
-        </div>
-        <div class="ver-features">
-          <span class="ver-feat">TXT to HDRI</span>
-          <span class="ver-feat">FLUX.2-Klein HDRI LoRA</span>
-          <span class="ver-feat">360° Panoramic Generation</span>
-          <span class="ver-feat">Verify &amp; Update Models Tool</span>
-        </div>
-      </article>
-
-      <article class="release">
-        <div class="release-head">
-          <span class="ver-tag">v0.27.0</span>
-          <span class="ver-title">Feature Update</span>
-        </div>
-        <div class="ver-features">
-          <span class="ver-feat">IMG to IMG</span>
-          <span class="ver-feat">LoRA Support</span>
-          <span class="ver-feat">Send to IMG→3D</span>
-          <span class="ver-feat">Streaming Chat</span>
-          <span class="ver-feat">Chain-of-Thought</span>
-        </div>
-      </article>
-
-      <article class="release">
-        <div class="release-head">
-          <span class="ver-tag">v0.26.0</span>
-          <span class="ver-title">Initial Release</span>
-        </div>
-        <div class="ver-features">
-          <span class="ver-feat">MCP Server</span>
-          <span class="ver-feat">ComfyUI</span>
-          <span class="ver-feat">IMG→IMG</span>
-          <span class="ver-feat">IMG→VID</span>
-          <span class="ver-feat">IMG→3D</span>
-          <span class="ver-feat">AI Chat</span>
-          <span class="ver-feat">Non-Blocking</span>
-          <span class="ver-feat">Viewport Monitoring</span>
-        </div>
+        <ul class="ver-list">
+          <li>Initial MCP server, ComfyUI AIO installer, Viewport to IMG, IMG to IMG, TXT to IMG, IMG/TXT/VID to VID, IMG to 3D, TXT to HDRI, TXT to RIG, LoRA support, and custom model paths.</li>
+        </ul>
       </article>
     </div>
-  </section>
 
-  <!-- ── Debug ─────────────────────────────────────────────── -->
-  <section class="section reveal">
-    <div class="section-head">
-      <h2 class="section-title">Debug</h2>
-    </div>
-    <div class="callout">
-      <span class="callout-icon"><svg class="icon"><use href="#i-terminal"></use></svg></span>
-      <p>Enable console logging: <code>Window → Toggle System Console</code> — watch for <code>[OpenBlender]</code> and <code>[PostProcess]</code> log entries.</p>
+    <div class="history-toggle-wrap">
+      <button class="btn btn-ghost btn-sm" id="toggleHistoryBtn" onclick="toggleHistory()">Show earlier releases</button>
     </div>
   </section>
 
   <footer>
-    <p class="footer-brand"><strong>OpenBlender</strong> — Empowering AI-driven Blender workflows</p>
+    <p class="footer-brand">OpenBlender v0.39.0</p>
     <div class="footer-links">
-      <a class="gumroad" href="https://crtcgi.gumroad.com/l/OpenBlender" target="_blank">
-        <svg class="icon"><use href="#i-download"></use></svg>Gumroad
-      </a>
-      <a class="discord" href="https://discord.gg/8wYS9MBQqp" target="_blank">
-        <svg class="icon icon-fill"><use href="#i-discord"></use></svg>Discord
-      </a>
-      <a class="civitai" href="https://civitai.green/user/pgc" target="_blank">
-        <svg class="icon"><use href="#i-external"></use></svg>CivitAI
-      </a>
+      <a href="https://crtcgi.gumroad.com/l/OpenBlender" target="_blank"><svg class="icon"><use href="#i-download"></use></svg>Gumroad</a>
+      <a href="https://discord.gg/8wYS9MBQqp" target="_blank"><svg class="icon icon-fill"><use href="#i-discord"></use></svg>Discord</a>
+      <a href="https://civitai.green/user/pgc" target="_blank"><svg class="icon"><use href="#i-external"></use></svg>CivitAI</a>
+      <a href="https://github.com/PGCRT/OpenBlender-Workflows" target="_blank"><svg class="icon"><use href="#i-external"></use></svg>Workflows Repo</a>
     </div>
   </footer>
 </div>
 
-<!-- ── Lightbox ────────────────────────────────────────────── -->
-<div class="lightbox-overlay" id="lightbox" onclick="closeLightbox()">
-  <span class="lightbox-close" onclick="closeLightbox()"><svg class="icon"><use href="#i-close"></use></svg></span>
-  <img id="lightbox-img" src="" alt="Preview" onclick="event.stopPropagation()">
-</div>
-
 <script>
-/* ── Scroll reveal ─────────────────────────────────────────── */
-const revealEls = document.querySelectorAll('.reveal');
-if ('IntersectionObserver' in window) {
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-  }, { threshold: 0.06, rootMargin: '0px 0px -8% 0px' });
-  revealEls.forEach(el => obs.observe(el));
-} else {
-  revealEls.forEach(el => el.classList.add('visible'));
-}
-
-/* ── Tabs ──────────────────────────────────────────────────── */
+/* Grouped usage tabs */
 document.querySelectorAll('.tab-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -2141,12 +1174,11 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.classList.add('active');
     const panel = document.getElementById('tab-' + btn.dataset.tab);
     if (panel) panel.classList.add('active');
-    btn.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
   });
 });
 
-/* ── Nav active state ──────────────────────────────────────── */
-const sections = document.querySelectorAll('.section-anchor');
+/* Nav active state */
+const sections = document.querySelectorAll('section[id]');
 const navLinks = document.querySelectorAll('.nav a');
 if ('IntersectionObserver' in window) {
   const navObs = new IntersectionObserver(entries => {
@@ -2161,73 +1193,113 @@ if ('IntersectionObserver' in window) {
   sections.forEach(s => navObs.observe(s));
 }
 
-/* ── Header state + scroll progress ───────────────────────── */
-const header = document.getElementById('siteHeader');
-const progress = document.getElementById('scrollProgress');
-function onScroll() {
-  const y = window.scrollY || document.documentElement.scrollTop;
-  header.classList.toggle('is-scrolled', y > 8);
-  const max = document.documentElement.scrollHeight - window.innerHeight;
-  progress.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
+/* Copy code */
+function copyCode(btn) {
+  const pre = btn.parentElement.querySelector('pre');
+  if (!pre) return;
+  navigator.clipboard.writeText(pre.innerText).then(() => {
+    const prev = btn.textContent;
+    btn.textContent = 'Copied';
+    setTimeout(() => { btn.textContent = prev; }, 1500);
+  }).catch(() => {});
 }
-window.addEventListener('scroll', onScroll, { passive: true });
-window.addEventListener('resize', onScroll);
-onScroll();
 
-/* ── Lightbox ─────────────────────────────────────────────── */
-function openLightbox(src) {
-  document.getElementById('lightbox-img').src = src;
-  document.getElementById('lightbox').classList.add('open');
-  document.addEventListener('keydown', _lbKey);
+/* Earlier releases toggle */
+function toggleHistory() {
+  const list = document.getElementById('releasesList');
+  const btn = document.getElementById('toggleHistoryBtn');
+  const open = list.classList.toggle('show-all');
+  btn.textContent = open ? 'Hide earlier releases' : 'Show earlier releases';
 }
-function closeLightbox() {
-  document.getElementById('lightbox').classList.remove('open');
-  document.getElementById('lightbox-img').src = '';
-  document.removeEventListener('keydown', _lbKey);
-}
-function _lbKey(e) { if (e.key === 'Escape') closeLightbox(); }
 
-/* ── Open YouTube in a centered popup ─────────────────────── */
+/* Open YouTube popup */
 function openYT(id, start) {
   var w = 1000, h = 620;
-  var left = Math.round((screen.width  - w) / 2);
-  var top  = Math.round((screen.height - h) / 2);
-  var url = 'https://www.youtube.com/watch?v=' + id;
-  if (start) url += '&t=' + start;
-  window.open(
-    url,
-    'yt_player',
-    'width=' + w + ',height=' + h + ',left=' + left + ',top=' + top +
-    ',toolbar=0,menubar=0,location=1,status=0,scrollbars=1,resizable=1'
-  );
+  var left = Math.round((screen.width - w) / 2);
+  var top = Math.round((screen.height - h) / 2);
+  var url = 'https://www.youtube.com/watch?v=' + id + (start ? '&t=' + start : '');
+  window.open(url, 'yt_player', 'width=' + w + ',height=' + h + ',left=' + left + ',top=' + top + ',toolbar=0,menubar=0,location=1,status=0,scrollbars=1,resizable=1');
 }
 
-/* ── Theme toggle ─────────────────────────────────────────── */
+/* Theme toggle */
 (function () {
   var btn = document.getElementById('theme-toggle');
   var root = document.documentElement;
-
   function getEffective() {
-    var stored = null;
-    try { stored = localStorage.getItem('ob-theme'); } catch (e) {}
-    return stored === 'light' ? 'light' : 'dark';
+    try { return localStorage.getItem('ob-theme') === 'light' ? 'light' : 'dark'; } catch (e) { return 'dark'; }
   }
-
   function apply(theme) {
     root.setAttribute('data-theme', theme);
     btn.setAttribute('aria-label', theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
   }
-
   apply(getEffective());
-
   btn.addEventListener('click', function () {
-    var current = root.getAttribute('data-theme') || 'dark';
-    var next = current === 'dark' ? 'light' : 'dark';
+    var next = (root.getAttribute('data-theme') || 'dark') === 'dark' ? 'light' : 'dark';
     try { localStorage.setItem('ob-theme', next); } catch (e) {}
     apply(next);
   });
 })();
-</script>
 
+/* Inline feature previews - lazy, one at a time, integrated in the cards */
+(function () {
+  var vids = Array.prototype.slice.call(document.querySelectorAll('.preview-video'));
+  if (!vids.length) return;
+  var hoverOK = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function boxOf(v) { return v.closest('.demo-media'); }
+  function setLabel(v, text, playing) {
+    var box = boxOf(v);
+    if (!box) return;
+    box.classList.toggle('is-playing', !!playing);
+    var el = box.querySelector('.media-label');
+    if (el) el.textContent = text;
+  }
+  function release(v) {
+    v.pause();
+    try { v.removeAttribute('src'); v.load(); } catch (e) {}
+    delete v.dataset.loaded;
+    setLabel(v, 'Preview', false);
+  }
+  function play(v) {
+    vids.forEach(function (o) { if (o !== v && o.dataset.loaded) release(o); });
+    if (!v.dataset.loaded) { v.src = v.dataset.src; v.dataset.loaded = '1'; }
+    var p = v.play();
+    if (p && p.then) {
+      p.then(function () { setLabel(v, 'Pause', true); }).catch(function () { release(v); });
+    } else {
+      setLabel(v, 'Pause', true);
+    }
+  }
+  vids.forEach(function (v) {
+    var box = boxOf(v);
+    if (!box) return;
+    var btn = box.querySelector('.media-btn');
+    if (btn) btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (v.dataset.loaded && !v.paused) release(v); else play(v);
+    });
+    if (hoverOK && !reduced) {
+      box.addEventListener('pointerenter', function () { play(v); });
+      box.addEventListener('pointerleave', function () { if (v.dataset.loaded) release(v); });
+    }
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) vids.forEach(function (v) { if (v.dataset.loaded) release(v); });
+  });
+  if ('IntersectionObserver' in window) {
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) {
+          var v = e.target.querySelector('.preview-video');
+          if (v && v.dataset.loaded) release(v);
+        }
+      });
+    }, { rootMargin: '100px' });
+    vids.forEach(function (v) { var box = boxOf(v); if (box) obs.observe(box); });
+  }
+})();
+</script>
 </body>
 </html>
+
