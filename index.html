@@ -310,12 +310,35 @@ svg { display: block; }
 .media-btn:hover { border-color: var(--brand); }
 .media-btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 .media-btn .icon { width: 12px; height: 12px; }
-.media-btn .icon-pause { display: none; fill: currentColor; stroke: none; }
-.demo-media.is-playing .media-btn .icon-play { display: none; }
-.demo-media.is-playing .media-btn .icon-pause { display: block; }
+.demo-media { cursor: zoom-in; }
+.demo-media.is-playing { border-color: var(--brand-line); }
 .demo-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
 .demo-duo .demo-media { margin-top: 0; }
 @media (max-width: 560px) { .demo-duo { grid-template-columns: 1fr; } }
+.preview-lightbox {
+  position: fixed; inset: 0; z-index: 500;
+  display: grid; place-items: center; padding: 24px;
+  background: rgba(4, 5, 9, 0.82);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  animation: lbIn 0.18s var(--ease);
+}
+.preview-lightbox[hidden] { display: none; }
+html.lb-open, body.lb-open { overflow: hidden; }
+.lightbox-frame { position: relative; width: min(1000px, 94vw); }
+.lightbox-video {
+  display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain;
+  background: #000; border: 1px solid var(--line-2); border-radius: var(--r-lg);
+  box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.9);
+}
+.lightbox-hint { margin-top: 10px; text-align: center; color: #a6aec4; font-size: 0.8rem; cursor: pointer; }
+.lb-close {
+  position: absolute; top: -14px; right: -14px; width: 34px; height: 34px; border-radius: 50%;
+  border: 1px solid var(--line-2); background: var(--card); color: var(--tx);
+  display: grid; place-items: center; cursor: pointer;
+}
+.lb-close:hover { border-color: var(--brand); color: var(--brand); }
+@keyframes lbIn { from { opacity: 0; } to { opacity: 1; } }
+
 
 /* Agentic architecture list (clean 2-col layout, no clutter) */
 .agent-list {
@@ -590,7 +613,7 @@ footer .footer-links a .icon { width: 14px; height: 14px; }
       
         <div class="demo-media">
           <video class="preview-video" muted loop playsinline preload="none" poster="assets/posters/9_MCP_Harness.webp" data-src="assets/videos/9_MCP_Harness.webm" aria-label="MCP Harness preview"></video>
-          <button type="button" class="media-btn" aria-label="Play MCP Harness preview"><svg class="icon icon-play"><use href="#i-play"></use></svg><svg class="icon icon-pause" viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="6" y="5" width="4" height="14"></rect><rect x="14" y="5" width="4" height="14"></rect></svg><span class="media-label">Preview</span></button>
+          <button type="button" class="media-btn" aria-label="Open larger preview"><svg class="icon"><use href="#i-external"></use></svg><span class="media-label">Expand</span></button>
         </div>
       </article>
 
@@ -611,7 +634,7 @@ footer .footer-links a .icon { width: 14px; height: 14px; }
       
         <div class="demo-media">
           <video class="preview-video" muted loop playsinline preload="none" poster="assets/posters/10_FloatingChat.webp" data-src="assets/videos/10_FloatingChat.webm" aria-label="Floating Chat preview"></video>
-          <button type="button" class="media-btn" aria-label="Play Floating Chat preview"><svg class="icon icon-play"><use href="#i-play"></use></svg><svg class="icon icon-pause" viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="6" y="5" width="4" height="14"></rect><rect x="14" y="5" width="4" height="14"></rect></svg><span class="media-label">Preview</span></button>
+          <button type="button" class="media-btn" aria-label="Open larger preview"><svg class="icon"><use href="#i-external"></use></svg><span class="media-label">Expand</span></button>
         </div>
       </article>
 
@@ -650,7 +673,7 @@ footer .footer-links a .icon { width: 14px; height: 14px; }
       
         <div class="demo-media">
           <video class="preview-video" muted loop playsinline preload="none" poster="assets/posters/0_ViewPort_to_IMG.webp" data-src="assets/videos/0_ViewPort_to_IMG.webm" aria-label="Viewport to IMG preview"></video>
-          <button type="button" class="media-btn" aria-label="Play Viewport to IMG preview"><svg class="icon icon-play"><use href="#i-play"></use></svg><svg class="icon icon-pause" viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="6" y="5" width="4" height="14"></rect><rect x="14" y="5" width="4" height="14"></rect></svg><span class="media-label">Preview</span></button>
+          <button type="button" class="media-btn" aria-label="Open larger preview"><svg class="icon"><use href="#i-external"></use></svg><span class="media-label">Expand</span></button>
         </div>
       </article>
 
@@ -667,7 +690,7 @@ footer .footer-links a .icon { width: 14px; height: 14px; }
       
         <div class="demo-media">
           <video class="preview-video" muted loop playsinline preload="none" poster="assets/posters/2_IMG_to_IMG.webp" data-src="assets/videos/2_IMG_to_IMG.webm" aria-label="IMG to IMG preview"></video>
-          <button type="button" class="media-btn" aria-label="Play IMG to IMG preview"><svg class="icon icon-play"><use href="#i-play"></use></svg><svg class="icon icon-pause" viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="6" y="5" width="4" height="14"></rect><rect x="14" y="5" width="4" height="14"></rect></svg><span class="media-label">Preview</span></button>
+          <button type="button" class="media-btn" aria-label="Open larger preview"><svg class="icon"><use href="#i-external"></use></svg><span class="media-label">Expand</span></button>
         </div>
       </article>
 
@@ -684,7 +707,7 @@ footer .footer-links a .icon { width: 14px; height: 14px; }
       
         <div class="demo-media">
           <video class="preview-video" muted loop playsinline preload="none" poster="assets/posters/1_TXT_to_IMG.webp" data-src="assets/videos/1_TXT_to_IMG.webm" aria-label="TXT to IMG preview"></video>
-          <button type="button" class="media-btn" aria-label="Play TXT to IMG preview"><svg class="icon icon-play"><use href="#i-play"></use></svg><svg class="icon icon-pause" viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="6" y="5" width="4" height="14"></rect><rect x="14" y="5" width="4" height="14"></rect></svg><span class="media-label">Preview</span></button>
+          <button type="button" class="media-btn" aria-label="Open larger preview"><svg class="icon"><use href="#i-external"></use></svg><span class="media-label">Expand</span></button>
         </div>
       </article>
 
@@ -702,11 +725,11 @@ footer .footer-links a .icon { width: 14px; height: 14px; }
         <div class="demo-duo">
         <div class="demo-media">
           <video class="preview-video" muted loop playsinline preload="none" poster="assets/posters/7_IMG_to_VID.webp" data-src="assets/videos/7_IMG_to_VID.webm" aria-label="IMG to VID preview"></video>
-          <button type="button" class="media-btn" aria-label="Play IMG to VID preview"><svg class="icon icon-play"><use href="#i-play"></use></svg><svg class="icon icon-pause" viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="6" y="5" width="4" height="14"></rect><rect x="14" y="5" width="4" height="14"></rect></svg><span class="media-label">Preview</span></button>
+          <button type="button" class="media-btn" aria-label="Open larger preview"><svg class="icon"><use href="#i-external"></use></svg><span class="media-label">Expand</span></button>
         </div>
         <div class="demo-media">
           <video class="preview-video" muted loop playsinline preload="none" poster="assets/posters/6_TXT_to_VID.webp" data-src="assets/videos/6_TXT_to_VID.webm" aria-label="TXT to VID preview"></video>
-          <button type="button" class="media-btn" aria-label="Play TXT to VID preview"><svg class="icon icon-play"><use href="#i-play"></use></svg><svg class="icon icon-pause" viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="6" y="5" width="4" height="14"></rect><rect x="14" y="5" width="4" height="14"></rect></svg><span class="media-label">Preview</span></button>
+          <button type="button" class="media-btn" aria-label="Open larger preview"><svg class="icon"><use href="#i-external"></use></svg><span class="media-label">Expand</span></button>
         </div>
       </div>
       </article>
@@ -724,7 +747,7 @@ footer .footer-links a .icon { width: 14px; height: 14px; }
       
         <div class="demo-media">
           <video class="preview-video" muted loop playsinline preload="none" poster="assets/posters/3_IMG_to_3D.webp" data-src="assets/videos/3_IMG_to_3D.webm" aria-label="IMG to 3D preview"></video>
-          <button type="button" class="media-btn" aria-label="Play IMG to 3D preview"><svg class="icon icon-play"><use href="#i-play"></use></svg><svg class="icon icon-pause" viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="6" y="5" width="4" height="14"></rect><rect x="14" y="5" width="4" height="14"></rect></svg><span class="media-label">Preview</span></button>
+          <button type="button" class="media-btn" aria-label="Open larger preview"><svg class="icon"><use href="#i-external"></use></svg><span class="media-label">Expand</span></button>
         </div>
       </article>
 
@@ -741,7 +764,7 @@ footer .footer-links a .icon { width: 14px; height: 14px; }
       
         <div class="demo-media">
           <video class="preview-video" muted loop playsinline preload="none" poster="assets/posters/5_TXT_to_HDRI.webp" data-src="assets/videos/5_TXT_to_HDRI.webm" aria-label="TXT to HDRI preview"></video>
-          <button type="button" class="media-btn" aria-label="Play TXT to HDRI preview"><svg class="icon icon-play"><use href="#i-play"></use></svg><svg class="icon icon-pause" viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="6" y="5" width="4" height="14"></rect><rect x="14" y="5" width="4" height="14"></rect></svg><span class="media-label">Preview</span></button>
+          <button type="button" class="media-btn" aria-label="Open larger preview"><svg class="icon"><use href="#i-external"></use></svg><span class="media-label">Expand</span></button>
         </div>
       </article>
 
@@ -770,7 +793,7 @@ footer .footer-links a .icon { width: 14px; height: 14px; }
       
         <div class="demo-media">
           <video class="preview-video" muted loop playsinline preload="none" poster="assets/posters/8_TXT_to_RIG.webp" data-src="assets/videos/8_TXT_to_RIG.webm" aria-label="TXT to RIG preview"></video>
-          <button type="button" class="media-btn" aria-label="Play TXT to RIG preview"><svg class="icon icon-play"><use href="#i-play"></use></svg><svg class="icon icon-pause" viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="6" y="5" width="4" height="14"></rect><rect x="14" y="5" width="4" height="14"></rect></svg><span class="media-label">Preview</span></button>
+          <button type="button" class="media-btn" aria-label="Open larger preview"><svg class="icon"><use href="#i-external"></use></svg><span class="media-label">Expand</span></button>
         </div>
       </article>
 
@@ -788,7 +811,7 @@ footer .footer-links a .icon { width: 14px; height: 14px; }
       
         <div class="demo-media">
           <video class="preview-video" muted loop playsinline preload="none" poster="assets/posters/4_IMG_to_RIG.webp" data-src="assets/videos/4_IMG_to_RIG.webm" aria-label="IMG to RIG preview"></video>
-          <button type="button" class="media-btn" aria-label="Play IMG to RIG preview"><svg class="icon icon-play"><use href="#i-play"></use></svg><svg class="icon icon-pause" viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="6" y="5" width="4" height="14"></rect><rect x="14" y="5" width="4" height="14"></rect></svg><span class="media-label">Preview</span></button>
+          <button type="button" class="media-btn" aria-label="Open larger preview"><svg class="icon"><use href="#i-external"></use></svg><span class="media-label">Expand</span></button>
         </div>
       </article>
     </div>
@@ -1165,6 +1188,14 @@ footer .footer-links a .icon { width: 14px; height: 14px; }
   </footer>
 </div>
 
+<div class="preview-lightbox" id="previewLightbox" role="dialog" aria-modal="true" aria-label="Video preview" hidden>
+  <div class="lightbox-frame">
+    <button type="button" class="lb-close" aria-label="Close preview"><svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+    <video id="lightboxVideo" class="lightbox-video" controls loop playsinline preload="none"></video>
+    <div class="lightbox-hint">Click anywhere outside the video to close · Esc</div>
+  </div>
+</div>
+
 <script>
 /* Grouped usage tabs */
 document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -1240,22 +1271,17 @@ function openYT(id, start) {
   });
 })();
 
-/* Inline feature previews - lazy, one at a time, only while hovered */
+/* Inline previews: hover = small, click = centered lightbox; one clip at a time */
 (function () {
   var vids = Array.prototype.slice.call(document.querySelectorAll('.preview-video'));
-  if (!vids.length) return;
+  var lb = document.getElementById('previewLightbox');
+  var lbVideo = document.getElementById('lightboxVideo');
+  if (!vids.length || !lb || !lbVideo) return;
   var hoverOK = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var active = null;
 
   function boxOf(v) { return v.closest('.demo-media'); }
-  function setLabel(v, text, playing) {
-    var box = boxOf(v);
-    if (!box) return;
-    box.classList.toggle('is-playing', !!playing);
-    var el = box.querySelector('.media-label');
-    if (el) el.textContent = text;
-  }
   function release(v) {
     if (!v || !v.dataset.loaded) return;
     v.pause();
@@ -1263,19 +1289,37 @@ function openYT(id, start) {
     try { v.removeAttribute('src'); v.load(); } catch (e) {}
     delete v.dataset.loaded;
     if (active === v) active = null;
-    setLabel(v, 'Preview', false);
+    var box = boxOf(v);
+    if (box) box.classList.remove('is-playing');
   }
   function play(v) {
     if (active === v && !v.paused) return;
     if (active) release(active);
     active = v;
     if (!v.dataset.loaded) { v.src = v.dataset.src; v.dataset.loaded = '1'; }
+    var box = boxOf(v);
+    if (box) box.classList.add('is-playing');
     var p = v.play();
-    if (p && p.then) {
-      p.then(function () { setLabel(v, 'Pause', true); }).catch(function () { release(v); });
-    } else {
-      setLabel(v, 'Pause', true);
-    }
+    if (p && p.catch) p.catch(function () { if (active === v) release(v); });
+  }
+  function closeLB() {
+    lbVideo.pause();
+    try { lbVideo.currentTime = 0; } catch (e) {}
+    try { lbVideo.removeAttribute('src'); lbVideo.load(); } catch (e) {}
+    lb.hidden = true;
+    document.documentElement.classList.remove('lb-open');
+    document.body.classList.remove('lb-open');
+  }
+  function openLB(v) {
+    if (active) release(active);
+    if (!lb.hidden) closeLB();
+    lbVideo.poster = v.getAttribute('poster') || '';
+    lbVideo.src = v.dataset.src;
+    lb.hidden = false;
+    document.documentElement.classList.add('lb-open');
+    document.body.classList.add('lb-open');
+    var p = lbVideo.play();
+    if (p && p.catch) p.catch(function () {});
   }
   function pointerOutside(v, e) {
     var box = boxOf(v);
@@ -1286,15 +1330,17 @@ function openYT(id, start) {
   vids.forEach(function (v) {
     var box = boxOf(v);
     if (!box) return;
-    var btn = box.querySelector('.media-btn');
-    if (btn) btn.addEventListener('click', function (e) {
-      e.preventDefault();
-      if (v.dataset.loaded && !v.paused) release(v); else play(v);
-    });
+    box.addEventListener('click', function (e) { e.preventDefault(); openLB(v); });
     if (hoverOK && !reduced) {
-      box.addEventListener('pointerenter', function () { play(v); });
+      box.addEventListener('pointerenter', function () { if (lb.hidden) play(v); });
       box.addEventListener('pointerleave', function () { release(v); });
     }
+  });
+  lb.addEventListener('click', function (e) {
+    if (e.target === lb || e.target.classList.contains('lightbox-hint') || (e.target.closest && e.target.closest('.lb-close'))) closeLB();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !lb.hidden) closeLB();
   });
   if (hoverOK && !reduced) {
     document.addEventListener('pointermove', function (e) {
@@ -1306,7 +1352,7 @@ function openYT(id, start) {
   }
   window.addEventListener('blur', function () { if (active) release(active); });
   document.addEventListener('visibilitychange', function () {
-    if (document.hidden && active) release(active);
+    if (document.hidden) { if (active) release(active); if (!lb.hidden) closeLB(); }
   });
   if ('IntersectionObserver' in window) {
     var obs = new IntersectionObserver(function (entries) {
