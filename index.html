@@ -315,6 +315,10 @@ svg { display: block; }
 .demo-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
 .demo-duo .demo-media { margin-top: 0; }
 @media (max-width: 560px) { .demo-duo { grid-template-columns: 1fr; } }
+.card, .agent-item { display: flex; flex-direction: column; }
+.card > ul, .agent-item > p { margin-bottom: 14px; }
+.card > .demo-media, .card > .demo-duo, .agent-item > .demo-media { margin-top: auto; }
+
 .preview-lightbox {
   position: fixed; inset: 0; z-index: 500;
   display: grid; place-items: center; padding: 24px;
@@ -788,6 +792,11 @@ footer .footer-links a .icon { width: 14px; height: 14px; }
           <li>Edit the workflow in ComfyUI WebUI, add LoRA nodes, and save API JSON</li>
           <li>Saved LoRA stacks are applied automatically on subsequent runs</li>
         </ul>
+        <div class="demo-media">
+          <video class="preview-video" muted loop playsinline preload="none" poster="assets/posters/lora_workflow.webp" data-src="assets/videos/lora_workflow.webm" aria-label="LoRA and workflow editing preview"></video>
+          <button type="button" class="media-btn" aria-label="Open larger preview"><svg class="icon"><use href="#i-external"></use></svg><span class="media-label">Expand</span></button>
+        </div>
+      
       </article>
 
       <article class="card comfy">
@@ -815,8 +824,7 @@ footer .footer-links a .icon { width: 14px; height: 14px; }
         <p>Three additional rigging workflows for images, videos, and existing meshes.</p>
         <ul>
           <li><strong>IMG to RIG (Humanoid):</strong> posed rigged humanoid GLB from Image Editor</li>
-          <li><strong>VID to RIG:</strong> animated rig extracted from a video file</li>
-          <li><strong>MESH to RIG:</strong> automatic bones and skin weights via SkinTokens</li>
+          <li><strong>VID / MESH to RIG:</strong> animated rig from a video, or automatic bones and skin weights via SkinTokens</li>
         </ul>
       
         <div class="demo-media">
