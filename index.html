@@ -560,7 +560,7 @@ footer .footer-links a .icon { width: 14px; height: 14px; }
     </p>
 
     <div class="hero-badges">
-      <span class="badge version">v0.39.0</span>
+      <span class="badge version">v0.40.0</span>
       <span class="badge">Blender 5.2 LTS</span>
       <span class="badge">Windows</span>
       <span class="badge">NVIDIA 16+ GB VRAM (ComfyUI)</span>
@@ -1142,6 +1142,20 @@ footer .footer-links a .icon { width: 14px; height: 14px; }
     <div class="releases" id="releasesList">
       <article class="release">
         <div class="release-head">
+          <span class="ver-tag">v0.40.0</span>
+          <span class="ver-date">2026-12-03</span>
+          <span class="ver-title">Master Camera Culling, Smooth Distance Fade &amp; Real-Time Viewport Performance</span>
+        </div>
+        <ul class="ver-list">
+          <li>Added a master <strong>OB_Camera_Culling</strong> collection and live <strong>Camera Culling</strong> N-Panel: drop any terrain, mesh, prop, or vegetation layer into the collection to automatically cull geometry outside the camera view (stays within +10% of frame bounds regardless of focal length or sensor size).</li>
+          <li>Added interactive sliders for <strong>Bounds Offset</strong>, <strong>Cull Distance</strong>, <strong>Fade Distance</strong> (smooth density and scale falloff so foliage never cuts off abruptly), <strong>Near Protect</strong>, and <strong>Render Only</strong>.</li>
+          <li>Massive viewport speedup when moving or zooming the camera on dense landscapes — cached scatter culling and optimized tree proximity eliminate camera-drag lag while keeping scattered vegetation locked in place.</li>
+          <li>The AI agent now enables camera culling automatically on complex and cluttered scenes to keep navigation responsive out of the box.</li>
+        </ul>
+      </article>
+
+      <article class="release">
+        <div class="release-head">
           <span class="ver-tag">v0.39.0</span>
           <span class="ver-date">2026-11-30</span>
           <span class="ver-title">Agent Improvements, Anti-Tiling Materials, Dynamic Interiors, OB Scatter &amp; Optional Library Installer</span>
@@ -1155,7 +1169,7 @@ footer .footer-links a .icon { width: 14px; height: 14px; }
         </ul>
       </article>
 
-      <article class="release">
+      <article class="release old-release">
         <div class="release-head">
           <span class="ver-tag">v0.38.5</span>
           <span class="ver-date">2026-09-23</span>
@@ -1196,7 +1210,7 @@ footer .footer-links a .icon { width: 14px; height: 14px; }
   </section>
 
   <footer>
-    <p class="footer-brand">OpenBlender v0.39.0</p>
+    <p class="footer-brand">OpenBlender v0.40.0</p>
     <div class="footer-links">
       <a href="https://crtcgi.gumroad.com/l/OpenBlender" target="_blank"><svg class="icon"><use href="#i-download"></use></svg>Gumroad</a>
       <a href="https://discord.gg/8wYS9MBQqp" target="_blank"><svg class="icon icon-fill"><use href="#i-discord"></use></svg>Discord</a>
