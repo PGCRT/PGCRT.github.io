@@ -560,7 +560,7 @@ footer .footer-links a .icon { width: 14px; height: 14px; }
     </p>
 
     <div class="hero-badges">
-      <span class="badge version">v0.50.0</span>
+      <span class="badge version">v0.51.0</span>
       <span class="badge">Blender 5.2 LTS</span>
       <span class="badge">Windows</span>
       <span class="badge">NVIDIA 16+ GB VRAM (ComfyUI)</span>
@@ -1014,7 +1014,7 @@ footer .footer-links a .icon { width: 14px; height: 14px; }
       <p class="sub">Transform any image displayed in the Image Editor.</p>
       <ol>
         <li>Open an image in the Image Editor and press <kbd>N</kbd> → <strong>OpenBlender → IMG to IMG</strong>.</li>
-        <li>Enter a prompt, adjust megapixels and steps, and click <strong>Generate</strong>.</li>
+        <li>Enter a prompt, adjust megapixels (or <strong>Min Megapixel</strong> for MiniMax H3) and steps, optionally enable <strong>Relink Materials</strong> to swap the edited texture into all materials using the original image non-destructively, and click <strong>Generate</strong>.</li>
         <li>Optionally click <strong>Send to VID to VID</strong> to assign the output to the VID to VID FirstFrame slot.</li>
       </ol>
     </div>
@@ -1023,10 +1023,10 @@ footer .footer-links a .icon { width: 14px; height: 14px; }
       <div class="panel-head">
         <h3>TXT to IMG</h3>
       </div>
-      <p class="sub">Generate images from text using Z-Image Turbo, FLUX.2-Klein, or KREA2.</p>
+      <p class="sub">Generate images from text using MiniMax H3 (default), FLUX.2-Klein, KREA2, or Z-Image Turbo.</p>
       <ol>
-        <li>Choose the active TXT to IMG workflow in Preferences.</li>
-        <li>Open the <strong>TXT to IMG</strong> panel (<kbd>N</kbd> → OpenBlender), set prompt, width, height, and steps, then click <strong>Generate</strong>.</li>
+        <li>Choose the active TXT to IMG workflow in Preferences (defaults to <code>MiniMaxH3-T2I.json</code>).</li>
+        <li>Open the <strong>TXT to IMG</strong> panel (<kbd>N</kbd> → OpenBlender), set prompt, megapixels / resolution, and steps, then click <strong>Generate</strong>.</li>
       </ol>
     </div>
 
@@ -1142,6 +1142,19 @@ footer .footer-links a .icon { width: 14px; height: 14px; }
     <div class="releases" id="releasesList">
       <article class="release">
         <div class="release-head">
+          <span class="ver-tag">v0.51.0</span>
+          <span class="ver-date">2026-12-07</span>
+          <span class="ver-title">MiniMax H3 Default Edit &amp; T2I, Non-Destructive Material Relinking &amp; Updated Demos</span>
+        </div>
+        <ul class="ver-list">
+          <li><strong>MiniMax H3 Default Workflows (Edit &amp; T2I):</strong> Promoted <code>MiniMaxH3-Edit.json</code> and <code>MiniMaxH3-T2I.json</code> to the default choices for <strong>IMG to IMG</strong>, <strong>Viewport to IMG</strong>, and <strong>TXT to IMG</strong> (removing legacy Z-Image edit workflows), with dedicated <strong>Min Megapixel</strong> / <strong>Megapixels</strong> (default <code>8.0</code>, tooltip noting <code>16 MP</code> standard) and <strong>Steps</strong> (default <code>6</code>) controls plus automatic aspect-ratio matching.</li>
+          <li><strong>Non-Destructive Material Relinking in IMG to IMG:</strong> Added a <strong>Relink Materials</strong> checkbox for all IMG to IMG workflows that automatically swaps the newly edited image into every material and nested shader node group referencing the original texture (preserving color space while keeping the original image untouched).</li>
+          <li><strong>High-Res Clamping &amp; Refreshed Showcase:</strong> Safely clamped megapixel injection to <code>[0.1, 16.0]</code> so 4K+ square textures never trip ComfyUI validation, and refreshed the TXT to IMG and IMG to IMG showcase videos.</li>
+        </ul>
+      </article>
+
+      <article class="release">
+        <div class="release-head">
           <span class="ver-tag">v0.50.0</span>
           <span class="ver-date">2026-12-07</span>
           <span class="ver-title">ExMR VID to RIG, Hardened Security Sandbox, Adaptive Reasoning, Smart Instancing, Auto Outliner &amp; Native 5.2 Compositor</span>
@@ -1227,7 +1240,7 @@ footer .footer-links a .icon { width: 14px; height: 14px; }
   </section>
 
   <footer>
-    <p class="footer-brand">OpenBlender v0.50.0</p>
+    <p class="footer-brand">OpenBlender v0.51.0</p>
     <div class="footer-links">
       <a href="https://crtcgi.gumroad.com/l/OpenBlender" target="_blank"><svg class="icon"><use href="#i-download"></use></svg>Gumroad</a>
       <a href="https://discord.gg/8wYS9MBQqp" target="_blank"><svg class="icon icon-fill"><use href="#i-discord"></use></svg>Discord</a>
