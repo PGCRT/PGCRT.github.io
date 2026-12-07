@@ -597,7 +597,7 @@ footer .footer-links a .icon { width: 14px; height: 14px; }
       <span class="section-kicker">Part 1 · Agentic AI (MCP &amp; Local Chat)</span>
       <h2 class="section-title">AI Chat &amp; MCP Server</h2>
       <p class="section-sub">
-        Control Blender in plain language using the built-in chat (OpenRouter or local Unsloth Studio) or connect external AI tools like Claude Code, OpenCode, or Hermes. Works on its own without ComfyUI.
+        Control Blender in plain language using the built-in chat (OpenRouter or Local / Custom OpenAI-compatible servers) or connect external AI tools like Claude Code, OpenCode, or Hermes. Works on its own without ComfyUI.
       </p>
     </div>
 
@@ -643,7 +643,7 @@ footer .footer-links a .icon { width: 14px; height: 14px; }
           Built-in Chat &amp; External MCP
         </h3>
         <p>
-          Chat right inside Blender with OpenRouter or a local Unsloth Studio server (port, model, and context size are detected automatically). Supports image attachments, queued follow-up messages, and automatic history summaries on long tasks — or connect external MCP clients over HTTP/SSE.
+          Chat right inside Blender with OpenRouter or any Local / Custom OpenAI-compatible server (Strata, Unsloth Studio, Ollama, LM Studio, llama-server, vLLM — model, context size, and vision are detected automatically). Supports image attachments, adaptive Auto reasoning, queued follow-up messages, and automatic history summaries on long tasks — or connect external MCP clients over HTTP/SSE.
         </p>
       
         <div class="demo-media">
@@ -857,7 +857,7 @@ footer .footer-links a .icon { width: 14px; height: 14px; }
         <h3>Agentic AI (Chat / MCP)</h3>
         <ul class="req-list">
           <li><span class="req-dot"><svg class="icon"><use href="#i-check"></use></svg></span> <strong>OpenRouter:</strong> API key + internet connection</li>
-          <li><span class="req-dot"><svg class="icon"><use href="#i-check"></use></svg></span> <strong>Unsloth Studio:</strong> local installation (auto-discovered)</li>
+          <li><span class="req-dot"><svg class="icon"><use href="#i-check"></use></svg></span> <strong>Local / Custom Server:</strong> Strata, Unsloth Studio, Ollama, LM Studio, llama-server, or vLLM</li>
           <li><span class="req-dot"><svg class="icon"><use href="#i-check"></use></svg></span> <strong>MCP Server:</strong> local TCP port access (default <code>9876</code>)</li>
         </ul>
       </article>
@@ -924,7 +924,7 @@ footer .footer-links a .icon { width: 14px; height: 14px; }
         <div>
           <h3>Configure &amp; Update</h3>
           <ol>
-            <li>Under <strong>LLM Provider &amp; Chat</strong>, configure either OpenRouter (API key) or Unsloth Studio (leave Model ID empty for auto-detection).</li>
+            <li>Under <strong>LLM Provider &amp; Chat</strong>, configure either OpenRouter (API key) or Local / Custom (server URL — leave Model ID empty for auto-detection).</li>
             <li>To update later, replace the files in <code>Blender\5.2\extensions\user_default\openblender</code> while keeping your <code>Assets/</code> folder, then run <strong>Update Workflows</strong> and <strong>Check Nodes / Dependencies</strong> in Preferences if needed.</li>
           </ol>
         </div>
@@ -965,7 +965,7 @@ footer .footer-links a .icon { width: 14px; height: 14px; }
       </div>
       <p class="sub">Floating chat window inside Blender.</p>
       <ol>
-        <li>Enable the Chat panel in Preferences and pick OpenRouter or Unsloth Studio.</li>
+        <li>Enable the Chat panel in Preferences and pick OpenRouter or Local / Custom.</li>
         <li>Click the floating chat button; the bottom bar shows the active model and context usage.</li>
         <li>Attach images with the chip button or <kbd>Ctrl+V</kbd>, toggle thinking text with <em>think</em>, and send messages while busy to queue them.</li>
       </ol>
@@ -1110,10 +1110,10 @@ footer .footer-links a .icon { width: 14px; height: 14px; }
 
       <article class="card">
         <h3>LLM Provider</h3>
-        <div class="cfg-row"><span class="k">Provider</span><span class="v">OpenRouter / Unsloth Studio</span></div>
+        <div class="cfg-row"><span class="k">Provider</span><span class="v">OpenRouter / Local &amp; Custom</span></div>
         <div class="cfg-row"><span class="k">Default OpenRouter Model</span><span class="v">moonshotai/kimi-k2.5</span></div>
-        <div class="cfg-row"><span class="k">Unsloth Studio</span><span class="v">auto port, model, ctx &amp; vision</span></div>
-        <div class="cfg-row"><span class="k">Auto-Compaction / Web Search</span><span class="v">configurable in Preferences</span></div>
+        <div class="cfg-row"><span class="k">Local / Custom</span><span class="v">Strata, Unsloth, Ollama, LM Studio, llama-server, vLLM</span></div>
+        <div class="cfg-row"><span class="k">Auto-Compaction / Reasoning</span><span class="v">Auto (Adaptive) + configurable in Preferences</span></div>
       </article>
     </div>
 
