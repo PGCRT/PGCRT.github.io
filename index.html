@@ -1072,7 +1072,7 @@ footer .footer-links a .icon { width: 14px; height: 14px; }
       <ul>
         <li><strong>TXT to RIG:</strong> Enter a plain motion prompt (e.g. <code>"a person is walking forward"</code>) to import an animated humanoid dummy GLB.</li>
         <li><strong>IMG to RIG (Humanoid):</strong> Display a humanoid image in the Image Editor and generate a posed rigged GLB.</li>
-        <li><strong>VID to RIG:</strong> Select a video file showing human motion to generate a matching animated rig.</li>
+        <li><strong>VID to RIG:</strong> Select a video file showing human motion (static or moving camera) to generate a world-grounded 55-bone SMPL-X animated rig via <code>OpenBlender-ExMR-CRT</code> (with automatic 1 MP cap, configurable <strong>Max Cap (sec)</strong>, and an optional <strong>MoGe-3</strong> Frame-0 lens FoV toggle).</li>
         <li><strong>MESH to RIG:</strong> Select an existing mesh in the scene to generate bones and skin weights automatically.</li>
       </ul>
     </div>
@@ -1111,7 +1111,7 @@ footer .footer-links a .icon { width: 14px; height: 14px; }
       <article class="card">
         <h3>LLM Provider</h3>
         <div class="cfg-row"><span class="k">Provider</span><span class="v">OpenRouter / Local &amp; Custom</span></div>
-        <div class="cfg-row"><span class="k">Default OpenRouter Model</span><span class="v">moonshotai/kimi-k2.5</span></div>
+        <div class="cfg-row"><span class="k">Default OpenRouter Model</span><span class="v">deepseek/deepseek-v4.1-flash-1017</span></div>
         <div class="cfg-row"><span class="k">Local / Custom</span><span class="v">Strata, Unsloth, Ollama, LM Studio, llama-server, vLLM</span></div>
         <div class="cfg-row"><span class="k">Auto-Compaction / Reasoning</span><span class="v">Auto (Adaptive) + configurable in Preferences</span></div>
       </article>
@@ -1144,9 +1144,11 @@ footer .footer-links a .icon { width: 14px; height: 14px; }
         <div class="release-head">
           <span class="ver-tag">v0.50.0</span>
           <span class="ver-date">2026-12-07</span>
-          <span class="ver-title">Hardened Security Sandbox, Adaptive Reasoning, Smart Instancing, Auto Outliner &amp; Native 5.2 Compositor</span>
+          <span class="ver-title">ExMR VID to RIG, Hardened Security Sandbox, Adaptive Reasoning, Smart Instancing, Auto Outliner &amp; Native 5.2 Compositor</span>
         </div>
         <ul class="ver-list">
+          <li><strong>ExMR VID to RIG Overhaul &amp; MoGe-3 Toggle:</strong> Replaced the legacy video mocap workflow with <code>OpenBlender-ExMR-CRT</code> (world-grounded 55-bone SMPL-X body + HaMeR hands + native Windows moving-camera tracking), added an automatic 1 MP streaming video cap before trimming, added a lazy <strong>MoGe-3</strong> lens FoV toggle with tooltip in the N-Panel, and upgraded Blender GLB import to preserve exact playback speed and world-grounded pelvis motion.</li>
+          <li><strong>Missing-Node Pre-Flight Popups &amp; AIO Installer Polish:</strong> All ComfyUI workflow panels now detect missing custom nodes before launching ComfyUI and show a 1-click <strong>Run Installer Now</strong> popup pointing to <code>2 - Check and Update</code>; the AIO installer now ships <code>OpenBlender-ExMR-CRT</code> + standalone <code>OpenBlender-Banner</code> startup art and cleaner dependency checks.</li>
           <li><strong>Hardened Security Sandbox, Freeze Protection &amp; Streamlined Providers:</strong> Agent-executed Python is strictly confined to OpenBlender's environment with a 30-second loop watchdog, the legacy Web Search toggle has been removed for safer local-only operation, and <strong>Local / Custom</strong> now unifies Unsloth Studio, Strata, Ollama, LM Studio, llama-server, and vLLM in one clean provider.</li>
           <li><strong>Adaptive Auto Reasoning &amp; Faster Responses:</strong> New <strong>Auto</strong> reasoning mode (in Floating Chat &amp; Preferences) plus streamlined prompts cut initial response wait times by up to 80–95% and trim prompt tokens by 20–35% while keeping deep planning for complex multi-zone scenes and automatic error recovery.</li>
           <li><strong>Smart Data-Linked Instancing &amp; Memory Hygiene:</strong> Repeated furniture, props, and identical procedural meshes now automatically share geometry and materials instead of duplicating meshes and <code>.001</code> textures, with automatic undo memory caps and Workbench-only viewport previews that stay safe alongside local LLMs.</li>
