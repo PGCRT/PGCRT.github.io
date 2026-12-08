@@ -560,7 +560,7 @@ footer .footer-links a .icon { width: 14px; height: 14px; }
     </p>
 
     <div class="hero-badges">
-      <span class="badge version">v0.51.0</span>
+      <span class="badge version">v0.52.0</span>
       <span class="badge">Blender 5.2 LTS</span>
       <span class="badge">Windows</span>
       <span class="badge">NVIDIA 16+ GB VRAM (ComfyUI)</span>
@@ -1142,6 +1142,20 @@ footer .footer-links a .icon { width: 14px; height: 14px; }
     <div class="releases" id="releasesList">
       <article class="release">
         <div class="release-head">
+          <span class="ver-tag">v0.52.0</span>
+          <span class="ver-date">2026-12-08</span>
+          <span class="ver-title">Procedural Nature Toolbox, Wind Viewport/Render Toggles, Auto Lighting &amp; Smoother Agent Execution</span>
+        </div>
+        <ul class="ver-list">
+          <li><strong>Full Procedural Nature Environment Toolbox:</strong> Added artistic terrain masks, mask-driven sculpting and multi-material blending, procedural cliff/rock formations and plants, waterfalls with plunge pools and spray, multi-layer biome composition, camera sightline clearing, seamless looping wind/water/clouds, and scene diagnostics.</li>
+          <li><strong>Independent Wind Checkboxes for Viewport &amp; Render:</strong> Every OB Scatter vegetation layer now includes separate <strong>Wind Viewport</strong> and <strong>Wind Render</strong> checkboxes so you can freeze sway for fast viewport playback while keeping full wind animation in final renders.</li>
+          <li><strong>Automatic Lighting in EEVEE &amp; Cycles Viewports:</strong> The AI agent now sets up scene lighting first on empty scenes, and OpenBlender automatically ensures baseline lighting whenever working outside Solid view so new meshes never appear black (while always respecting intentional custom or dark-mood lighting).</li>
+          <li><strong>Smoother Python Execution &amp; Cleaner ComfyUI Startup:</strong> Relaxed overly strict sandbox false positives for normal Blender scripting and addon inspection while keeping system/network protections intact, fixed scatter count/inspection reliability, and moved the ComfyUI startup banner outside <code>custom_nodes</code> so ComfyUI-Manager never flags it.</li>
+        </ul>
+      </article>
+
+      <article class="release">
+        <div class="release-head">
           <span class="ver-tag">v0.51.0</span>
           <span class="ver-date">2026-12-07</span>
           <span class="ver-title">MiniMax H3 Default Edit &amp; T2I, Non-Destructive Material Relinking &amp; Updated Demos</span>
@@ -1153,7 +1167,7 @@ footer .footer-links a .icon { width: 14px; height: 14px; }
         </ul>
       </article>
 
-      <article class="release">
+      <article class="release old-release">
         <div class="release-head">
           <span class="ver-tag">v0.50.0</span>
           <span class="ver-date">2026-12-07</span>
@@ -1170,7 +1184,7 @@ footer .footer-links a .icon { width: 14px; height: 14px; }
         </ul>
       </article>
 
-      <article class="release">
+      <article class="release old-release">
         <div class="release-head">
           <span class="ver-tag">v0.40.0</span>
           <span class="ver-date">2026-12-03</span>
@@ -1240,7 +1254,7 @@ footer .footer-links a .icon { width: 14px; height: 14px; }
   </section>
 
   <footer>
-    <p class="footer-brand">OpenBlender v0.51.0</p>
+    <p class="footer-brand">OpenBlender v0.52.0</p>
     <div class="footer-links">
       <a href="https://crtcgi.gumroad.com/l/OpenBlender" target="_blank"><svg class="icon"><use href="#i-download"></use></svg>Gumroad</a>
       <a href="https://discord.gg/8wYS9MBQqp" target="_blank"><svg class="icon icon-fill"><use href="#i-discord"></use></svg>Discord</a>
